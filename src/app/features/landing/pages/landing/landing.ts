@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, effect } from '@angular/core';
 import { Hero } from '../../components/hero/hero';
 import { About } from '../../components/about/about';
 import { Products } from '../../components/products/products';
@@ -29,13 +29,15 @@ import { LandingFacade } from '../../data-access/landing.facade';
     <app-map id="ubicacion"></app-map>
   `,
 })
-export class Landing implements OnInit {
+export class Landing {
   private seoService = inject(SeoService);
   private landingFacade = inject(LandingFacade);
   private readonly seoConfig = this.landingFacade.seo;
 
-  ngOnInit(): void {
-    this.seoService.updateSeo(this.seoConfig());
+  constructor() {
+    effect(() => {
+      this.seoService.updateSeo(this.seoConfig());
+    });
   }
 }
 

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, computed } from '@angular/core';
 import { NgOptimizedImage } from '@angular/common';
 import { NavigationService } from '../../../../core/services/navigation.service';
 import { FadeInUpDirective } from '../../../../shared/directives/fade-in-up.directive';
@@ -33,7 +33,7 @@ import { LandingFacade } from '../../data-access/landing.facade';
                      text-3xl sm:text-5xl md:text-6xl xl:text-7xl
                      max-h-[750px]:text-3xl max-h-[750px]:mb-4
                      mb-8"
-            [innerHTML]="heroData().title.replace(/\\n/g, '<br />')"
+            [innerHTML]="formattedTitle()"
           >
           </h1>
 
@@ -134,6 +134,7 @@ export class Hero {
   private readonly navigationService = inject(NavigationService);
   private readonly landingFacade = inject(LandingFacade);
   readonly heroData = this.landingFacade.hero;
+  readonly formattedTitle = computed(() => this.heroData().title.replace(/\n/g, '<br />'));
 
   scrollToSection(href: string) {
     this.navigationService.scrollToSection(href);

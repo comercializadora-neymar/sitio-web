@@ -1,5 +1,5 @@
-import { ChangeDetectionStrategy, Component, signal, computed, inject, effect } from '@angular/core';
-import { CommonModule, NgOptimizedImage } from '@angular/common';
+import { ChangeDetectionStrategy, Component, signal, computed, inject, effect, PLATFORM_ID } from '@angular/core';
+import { CommonModule, NgOptimizedImage, isPlatformBrowser } from '@angular/common';
 import { FadeInUpDirective } from '../../../../shared/directives/fade-in-up.directive';
 import { Product } from '../../../../core/models/product.model';
 import { WhatsappService } from '../../../../core/services/whatsapp.service';
@@ -102,12 +102,12 @@ import { SeoService } from '../../../../core/services/seo.service';
                       <div class="flex items-center gap-3 border-b border-gray-100 pb-3 mb-3">
                          <div class="size-10 rounded-full overflow-hidden border border-gray-200 shrink-0">
                              <img
-                              [ngSrc]="product.image || productsData().defaultImage"
-                              [appFallbackImage]="productsData().defaultImage"
-                              alt="Miniatura de {{ product.name }}"
-                              width="40"
-                              height="40"
-                              class="w-full h-full object-cover"
+                               [ngSrc]="product.image || productsData().defaultImage"
+                               [appFallbackImage]="productsData().defaultImage"
+                               alt="Miniatura de {{ product.name }}"
+                               width="40"
+                               height="40"
+                               class="w-full h-full object-cover"
                              />
                          </div>
                          <div>
@@ -162,12 +162,13 @@ export class Products {
   private readonly whatsappService = inject(WhatsappService);
   private readonly landingFacade = inject(LandingFacade);
   private readonly seoService = inject(SeoService);
+  private readonly platformId = inject(PLATFORM_ID);
 
   readonly productsData = this.landingFacade.products;
 
-  products = signal<Product[]>(this.productsData().items);
+  readonly products = computed<Product[]>(() => this.productsData().items);
 
-  doubledProducts = computed(() => [...this.products(), ...this.products()]);
+  readonly doubledProducts = computed(() => [...this.products(), ...this.products()]);
 
   paused = signal(false);
   activeProductIndex = signal<number | null>(null);
@@ -176,7 +177,7 @@ export class Products {
   constructor() {
     effect(() => {
       // Sincronizar el esquema SEO de productos de forma reactiva
-      const items = this.productsData().items;
+      const items = this.products(); // Use the computed signal
       if (items.length > 0) {
         this.seoService.setProductsSchema(items);
       }
@@ -200,8 +201,8 @@ export class Products {
       this.activeProductIndex.set(index);
       this.pauseMarquee();
 
-      // Centrar tarjeta en móvil
-      if (window.innerWidth < 768 && event) {
+      // Centrar tarjeta en mobile (solo si estamos en navegador)
+      if (isPlatformBrowser(this.platformId) && window.innerWidth < 768 && event) {
         const target = event.currentTarget as HTMLElement;
         const rect = target.getBoundingClientRect();
         const screenCenter = window.innerWidth / 2;
