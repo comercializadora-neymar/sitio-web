@@ -31,6 +31,14 @@ jobs:
           export interface Environment {
             production: boolean;
             googleMapsApiKey: string;
+            firebase?: {
+              projectId: string;
+              appId: string;
+              storageBucket: string;
+              apiKey: string;
+              authDomain: string;
+              messagingSenderId: string;
+            };
           }
           EOF
           cat <<EOF > src/environments/environment.ts
@@ -83,6 +91,14 @@ jobs:
           export interface Environment {
             production: boolean;
             googleMapsApiKey: string;
+            firebase?: {
+              projectId: string;
+              appId: string;
+              storageBucket: string;
+              apiKey: string;
+              authDomain: string;
+              messagingSenderId: string;
+            };
           }
           EOF
           cat <<EOF > src/environments/environment.ts
@@ -96,7 +112,15 @@ jobs:
           import { Environment } from './environment.model';
           export const environment: Environment = {
             production: true,
-            googleMapsApiKey: '${{ secrets.GOOGLE_MAPS_API_KEY }}'
+            googleMapsApiKey: '${{ secrets.GOOGLE_MAPS_API_KEY }}',
+            firebase: {
+              projectId: '${{ secrets.FIREBASE_PROJECT_ID }}',
+              appId: '${{ secrets.FIREBASE_APP_ID }}',
+              storageBucket: '${{ secrets.FIREBASE_STORAGE_BUCKET }}',
+              apiKey: '${{ secrets.FIREBASE_API_KEY }}',
+              authDomain: '${{ secrets.FIREBASE_AUTH_DOMAIN }}',
+              messagingSenderId: '${{ secrets.FIREBASE_MESSAGING_SENDER_ID }}'
+            }
           };
           EOF
 
