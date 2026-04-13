@@ -53,7 +53,7 @@ describe('About', () => {
   it('should render title', () => {
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.textContent).toContain('Sobre Comercializadora Neymar');
+    expect(compiled.textContent).toContain('Comercializadora Neymar');
   });
 
   it('should render image with correct alt text', () => {

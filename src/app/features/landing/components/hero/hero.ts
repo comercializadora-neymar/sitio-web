@@ -11,7 +11,7 @@ import { LandingFacade } from '../../data-access/landing.facade';
   imports: [NgOptimizedImage, FadeInUpDirective],
   template: `
     <section
-      class="relative w-full h-[90vh] min-h-[500px] lg:min-h-[600px] flex items-start lg:items-center overflow-hidden bg-gray-900"
+      class="relative w-full h-[90vh] min-h-[500px] lg:min-h-[600px] flex items-start lg:items-center overflow-hidden"
     >
       <div class="absolute inset-0 z-0">
         <img
@@ -29,7 +29,7 @@ import { LandingFacade } from '../../data-access/landing.facade';
           <h1
             appFadeInUp
             [delay]="100"
-            class="text-white font-black uppercase tracking-tight leading-[1] transition-all
+            class="text-white font-black uppercase tracking-tight leading-none transition-all
                      text-3xl sm:text-5xl md:text-6xl xl:text-7xl
                      max-h-[750px]:text-3xl max-h-[750px]:mb-4
                      mb-8"
@@ -44,9 +44,9 @@ import { LandingFacade } from '../../data-access/landing.facade';
                 [delay]="200 + ($index * 100)"
                 type="button"
                 (click)="scrollToSection(button.href)"
-                [class]="button.type === 'primary' 
-                  ? 'bg-white text-[#0A2D4D] px-6 py-3 lg:px-8 lg:py-4 rounded-full font-bold transition-all shadow-xl cursor-pointer hover:scale-105 active:scale-95 max-h-[750px]:py-2.5 max-h-[750px]:text-sm'
-                  : 'bg-[#0A2D4D] text-white px-6 py-3 lg:px-8 lg:py-4 rounded-full font-bold transition-all shadow-xl cursor-pointer hover:bg-[#0A2D4D]/90 hover:scale-105 active:scale-95 max-h-[750px]:py-2.5 max-h-[750px]:text-sm'"
+                [class]="button.type === 'primary'
+                  ? 'bg-white text-[#0A2D4D] px-6 py-3 lg:px-8 lg:py-4 rounded-full font-bold transition-all shadow-xl cursor-pointer hover:scale-105 active:scale-95 max-h-[750px]:py-2.5 max-h-[750px]:text-sm min-w-60'
+                  : 'bg-[#0A2D4D] text-white px-6 py-3 lg:px-8 lg:py-4 rounded-full font-bold transition-all shadow-xl cursor-pointer hover:bg-[#0A2D4D]/90 hover:scale-105 active:scale-95 max-h-[750px]:py-2.5 max-h-[750px]:text-sm min-w-60'"
               >
                 {{ button.label }}
               </button>
@@ -78,7 +78,7 @@ import { LandingFacade } from '../../data-access/landing.facade';
           preserveAspectRatio="none"
           xmlns="http://www.w3.org/2000/svg"
         >
-          <path class="path-anim" fill="#FFFFFF"></path>
+          <path class="path-anim" fill="#f8fafc"></path>
         </svg>
       </div>
     </section>
@@ -99,7 +99,7 @@ import { LandingFacade } from '../../data-access/landing.facade';
 
     .wave-container {
       position: absolute;
-      bottom: -1px;
+      bottom: 0px;
       left: 0;
       width: 100%;
       line-height: 0;

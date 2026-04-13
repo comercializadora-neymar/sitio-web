@@ -8,7 +8,6 @@ import { Faq } from '../../components/faq/faq';
 import { SeoService } from '../../../../core/services/seo.service';
 import { LandingFacade } from '../../data-access/landing.facade';
 
-
 @Component({
   selector: 'app-landing',
   standalone: true,
@@ -16,14 +15,8 @@ import { LandingFacade } from '../../data-access/landing.facade';
   imports: [Hero, About, Products, Services, MapComponent, Faq],
   template: `
     <app-hero></app-hero>
-    <div class="grid grid-cols-1 2xl:grid-cols-2 gap-8">
-      <div class="order-2 2xl:order-1" id="nosotros">
-        <app-about></app-about>
-      </div>
-      <div class="order-1 2xl:order-2" id="productos">
-        <app-products></app-products>
-      </div>
-    </div>
+    <app-products id="productos"></app-products>
+    <app-about id="nosotros"></app-about>
     <app-services id="servicios"></app-services>
     <app-faq id="faq"></app-faq>
     <app-map id="ubicacion"></app-map>
@@ -40,4 +33,3 @@ export class Landing {
     });
   }
 }
-

@@ -12,28 +12,28 @@ import { FadeInUpDirective } from '../../directives/fade-in-up.directive';
   template: `
     <header class="relative z-100 text-xs md:text-sm text-white w-full">
       <!-- Top Banner -->
-      <div 
+      <div
         id="inicio"
         class="bg-linear-to-r from-neymar-blue via-neymar-blue/95 to-neymar-orange px-6 md:px-16 lg:px-24 xl:px-32 py-2"
       >
         <div class="container mx-auto flex flex-col md:flex-row justify-between items-center gap-3 md:gap-0">
           <!-- Left: Contact Info -->
           <div class="flex flex-wrap justify-center md:justify-start items-center gap-4 md:gap-6">
-            <div 
+            <div
               class="flex items-center gap-2 hover:text-white/80 cursor-default"
               appFadeInUp
               [delay]="100"
             >
               <app-svg-icon icon="email" size="14px" class="opacity-90"></app-svg-icon>
-              <span class="font-medium truncate max-w-[200px] sm:max-w-none">{{ appInfo.contact.email }}</span>
+              <span class="font-medium truncate max-w-100 sm:max-w-none">{{ appInfo.contact.email }}</span>
             </div>
-            <div 
+            <div
               class="flex items-center gap-2 hover:text-white/80 cursor-default"
               appFadeInUp
               [delay]="200"
             >
               <app-svg-icon icon="location" size="14px" class="opacity-90"></app-svg-icon>
-              <span class="font-medium truncate max-w-[200px] sm:max-w-none text-xs">{{ appInfo.contact.location }}</span>
+              <span class="font-medium truncate max-w-100 sm:max-w-none text-xs">{{ appInfo.contact.location }}</span>
             </div>
           </div>
 

@@ -29,27 +29,25 @@ import { SeoService } from '../../../../core/services/seo.service';
     `,
   ],
   template: `
-    <section class="py-16 bg-gray-50">
-      <div class="container mx-auto px-4">
+    <section class="py-16 overflow-hidden">
+      <div class="container max-w-7xl mx-auto px-4">
         <div class="text-center mb-12">
           <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4" appFadeInUp>
             {{ productsData().title }}
           </h2>
-          <p class="text-lg text-gray-600" appFadeInUp [delay]="100">
-            {{productsData().description}}
-          </p>
+          <p class="text-lg text-gray-600 text-justify tracking-tight leading-relaxed" appFadeInUp [delay]="100" [innerHTML]="formattedDescription()"></p>
         </div>
 
         <div
-          class="overflow-hidden w-full relative max-w-6xl mx-auto"
+          class="overflow-hidden w-full relative max-w-7xl mx-auto"
           (mouseenter)="pauseMarquee()"
           (mouseleave)="resumeMarquee()"
         >
           <div
-            class="absolute left-0 top-0 h-full w-8 md:w-20 z-10 pointer-events-none bg-linear-to-r from-gray-50 to-transparent"
+            class="absolute left-0 top-0 h-full w-8 z-10 pointer-events-none bg-linear-to-r from-white to-transparent"
           ></div>
           <div
-            class="marquee-inner flex w-fit"
+            class="marquee-inner flex w-fit bg--transparent"
             [style.animation-play-state]="paused() ? 'paused' : 'running'"
             [style.animation-duration]="doubledProducts().length * 2500 + 'ms'"
           >
@@ -59,7 +57,7 @@ import { SeoService } from '../../../../core/services/seo.service';
             >
               @for (product of doubledProducts(); track $index) {
                 <div
-                  class="group w-64 h-80 mx-4 [perspective:1000px] cursor-pointer select-none"
+                  class="group w-64 h-80 mx-4 perspective-[1000px] cursor-pointer select-none rounded-xl overflow-hidden"
                   (click)="toggleFlip($index, $event)"
                   (keydown.enter)="toggleFlip($index, $event)"
                   (keydown.space)="toggleFlip($index, $event)"
@@ -119,7 +117,7 @@ import { SeoService } from '../../../../core/services/seo.service';
                       <!-- Details -->
                       <div class="flex-1 space-y-2 overflow-y-auto">
                         <p class="text-xs text-gray-600 leading-relaxed">{{ product.description }}</p>
-                        
+
                         <div class="grid grid-cols-2 gap-2 text-xs mt-2">
                              <div class="bg-gray-50 p-2 rounded">
                                  <span class="block text-gray-600 text-[10px] uppercase">Temporada</span>
@@ -151,7 +149,7 @@ import { SeoService } from '../../../../core/services/seo.service';
             </div>
           </div>
           <div
-            class="absolute right-0 top-0 h-full w-8 md:w-40 z-10 pointer-events-none bg-linear-to-l from-gray-50 to-transparent"
+            class="absolute right-0 top-0 h-full w-8 z-10 pointer-events-none bg-linear-to-l from-white to-transparent"
           ></div>
         </div>
       </div>
@@ -167,8 +165,8 @@ export class Products {
   readonly productsData = this.landingFacade.products;
 
   readonly products = computed<Product[]>(() => this.productsData().items);
-
-  readonly doubledProducts = computed(() => [...this.products(), ...this.products()]);
+ readonly formattedDescription = computed(() => this.productsData().description.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>'));
+  readonly doubledProducts = computed(() => [...this.products(), ...this.products(), ...this.products()]); // Duplicar para efecto marquee infinito
 
   paused = signal(false);
   activeProductIndex = signal<number | null>(null);

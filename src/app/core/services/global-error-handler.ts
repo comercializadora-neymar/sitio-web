@@ -1,8 +1,8 @@
-import { ErrorHandler, Injectable, Injector } from '@angular/core';
+import { ErrorHandler, inject, Injector, Injectable } from '@angular/core';
 
 @Injectable()
 export class GlobalErrorHandler implements ErrorHandler {
-    constructor(private injector: Injector) { }
+private injector = inject(Injector);
 
     handleError(error: unknown): void {
         // Loguear error a la consola para debug

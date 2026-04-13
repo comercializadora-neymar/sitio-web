@@ -96,17 +96,17 @@ import { RouterLink } from '@angular/router';
       </div>
     </div>
     <hr class="border-gray-300 mt-8" />
-    <div class="flex flex-col md:flex-row gap-2 items-center justify-between py-5">
-      <p>
+    <div class="flex flex-col xl:flex-row gap-2 items-center justify-between py-5">
+      <p class="text-xs lg:text-sm">
         © {{ currentYear }} {{ appInfo.razonSocial }} — NIT {{ appInfo.nit }}. Todos los derechos
         reservados.
       </p>
        <ul class="flex items-center gap-4">
         @for (item of appInfo.legalItems; track item.href) {
           <li>
-            <a [routerLink]="'/info/' + item.href" 
+            <a [routerLink]="'/info/' + item.href"
                [attr.aria-label]="item.ariaLabel"
-               class="hover:text-neymar-blue transition-colors underline-offset-4 hover:underline"
+               class="hover:text-neymar-blue transition-colors underline-offset-4 hover:underline text-xs lg:text-sm"
             >{{
               item.title
             }}</a>

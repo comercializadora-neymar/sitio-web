@@ -6,12 +6,12 @@ import { environment } from '../../../../environments/environment';
 
 export const LANDING_PAGES_DATA = {
     hero: {
-        title: 'DEL RÍO A TU MESA CON\nFRESCURA Y TRADICIÓN',
-        imageUrl: '/hero-image.webp',
+        title: 'DEL RÍO A TU MESA\nCON FRESCURA Y TRADICIÓN',
+        imageUrl: '/image-hero.webp',
         imageAlt: 'Atardecer sobre el río Magdalena',
         ctaButtons: [
             {
-                label: 'Conoce Nuestros Productos',
+                label: 'Nuestros Productos',
                 type: 'primary' as const,
                 href: '#productos',
             },
@@ -23,14 +23,14 @@ export const LANDING_PAGES_DATA = {
         ],
     },
     about: {
-        title: 'Sobre Comercializadora Neymar',
+        title: 'Conoce más sobre Comercializadora Neymar',
         description:
-            'Somos una empresa familiar con décadas de tradición en la comercialización de pescado ribereño fresco del río Magdalena.',
-        imageUrl: '/about-us.webp',
+            'Ubicada en **Magangué, Bolívar**, esta comercializadora se especializa en pescado fresco del **Río Magdalena** (como bagre, bocachico y mojarra). Nuestro modelo de negocio se basa en un **vínculo directo con pescadores artesanales**, promoviendo el comercio justo, la sostenibilidad y el desarrollo de la comunidad local.',
+        imageUrl: '/image-about.webp',
         imageAlt: 'Productos frescos del río',
         commitmentsTitle: 'Nuestros Compromisos',
         commitmentsDescription:
-            'Nuestro compromiso es con la calidad, la sostenibilidad y el apoyo a las comunidades de pescadores locales en Magangué, corazón de la pesca en Colombia.',
+            'Nuestro compromiso es con la calidad, la sostenibilidad y el apoyo a las comunidades de pescadores locales en Magangué, corazón de la pesca en Colombia.\n\nBuscamos ser un aliado estratégico que optimice la cadena de suministro, asegurando que la riqueza de nuestra región llegue con la máxima eficiencia y frescura a cada destino.',
         commitments: [
             {
                 icon: 'verified' as const,
@@ -42,20 +42,20 @@ export const LANDING_PAGES_DATA = {
                 icon: 'handshake' as const,
                 title: 'Apoyo a lo Local',
                 description:
-                    'Al comprarnos, apoyas directamente a las familias de pescadores artesanales de Magangué.',
+                    'Al comprarnos, apoyas directamente a las familias de pescadores artesanales de Magangué y sus alrededores.',
             },
             {
                 icon: 'localShipping' as const,
                 title: 'Logística Confiable',
                 description:
-                    'Garantizamos la cadena de frío para una entrega puntual y segura en todo el país.',
+                    'Garantizamos la cadena de frío con flota de camiones propios para una entrega puntual y segura en todo el país.',
             },
         ],
     },
     products: {
-        title: 'Nuestro Pescado Fresco: Bagre, Bocachico y más',
+        title: 'Nuestro Pescado Fresco: Bagre, Bocachico, Tilapía y más',
         description:
-            'Descubre nuestra selección de pescados frescos de río, capturados con cuidado para garantizar la mejor calidad.',
+            'Desde las riberas de **Magangué**, descubre nuestra selección de pescados frescos de río, capturados con cuidado artesanal para garantizar la mejor calidad en su mesa. Más que un producto, ofrecemos el fruto de un trabajo **sostenible** que honra la riqueza del **Río Magdalena** y apoya directamente el bienestar de nuestros pescadores y la economía de nuestra región.',
         defaultImage: '/product-default.webp',
         items: [
             {
@@ -64,7 +64,7 @@ export const LANDING_PAGES_DATA = {
                 image: '/product-bagre.webp',
                 weight: 'Menos de 0.5 kg',
                 season: 'Todo el año',
-                price: 100,
+                price: 24000,
                 availability: 'En Stock',
             },
             {
@@ -73,89 +73,24 @@ export const LANDING_PAGES_DATA = {
                 image: '/product-bocachico.webp',
                 weight: 'Menos de 0.5 kg',
                 season: 'Todo el año',
-                price: 200,
+                price: 16000,
                 availability: 'En Stock',
             },
             {
-                name: 'Mojarra',
+                name: 'Tilapia',
                 description: 'Pescado de río, versátil y delicioso, ideal para freír entera o en filetes.',
                 image: '/product-mojarra.webp',
                 weight: 'Menos de 0.5 kg',
                 season: 'Todo el año',
-                price: 300,
+                price: 16000,
                 availability: 'En Stock',
-            },
-            {
-                name: 'Capaz',
-                description: 'Pescado de río con carne firme y sabrosa, excelente para sopas y guisos.',
-                image: '/product-default.webp',
-                weight: 'Menos de 0.5 kg',
-                season: 'Todo el año',
-                price: 150,
-                availability: 'En Stock',
-            },
-            {
-                name: 'Sabaleta',
-                description: 'Pescado pequeño y delicioso, ideal para frituras y ceviches.',
-                image: '/product-default.webp',
-                weight: 'Menos de 0.5 kg',
-                season: 'Todo el año',
-                price: 120,
-                availability: 'En Stock',
-            },
-            {
-                name: 'Blanquillo',
-                description:
-                    'Pescado de río con carne blanca y suave, perfecto para preparaciones ligeras.',
-                image: '/product-default.webp',
-                weight: 'Menos de 0.5 kg',
-                season: 'Todo el año',
-                price: 180,
-                availability: 'Media',
-            },
-            {
-                name: 'Carpa',
-                description: 'Pescado de agua dulce, de carne firme y con bajo contenido de grasa.',
-                image: '/product-default.webp',
-                weight: 'Menos de 0.5 kg',
-                season: 'Todo el año',
-                price: 140,
-                availability: 'Baja',
-            },
-            {
-                name: 'Tilapia',
-                description:
-                    'Pescado criado en criaderos, versátil y de bajo costo, ideal para diversas preparaciones.',
-                image: '/product-default.webp',
-                weight: 'Menos de 0.5 kg',
-                season: 'Todo el año',
-                price: 110,
-                availability: 'Alta',
-            },
-            {
-                name: 'Nicuro',
-                description: 'Pescado de río pequeño, con sabor delicado, perfecto para comidas ligeras.',
-                image: '/product-default.webp',
-                weight: 'Menos de 0.5 kg',
-                season: 'Todo el año',
-                price: 160,
-                availability: 'Media',
-            },
-            {
-                name: 'Doncella',
-                description: 'Pescado de río con carne tierna, excelente para asados y parrillas.',
-                image: '/product-default.webp',
-                weight: 'Menos de 0.5 kg',
-                season: 'Todo el año',
-                price: 190,
-                availability: 'Baja',
             },
         ] as Product[],
     },
     services: {
         title: 'Nuestros Servicios',
         description:
-            'Ofrecemos soluciones integrales para la comercialización de productos del río Magdalena, adaptándonos a las necesidades de cada cliente.',
+            'Ofrecemos **soluciones integrales** para la comercialización de productos del **Río Magdalena**, adaptándonos con precisión a las necesidades de cada cliente y garantizando un servicio de excelencia.',
         items: [
             {
                 icon: 'localShipping',
@@ -211,7 +146,7 @@ export const LANDING_PAGES_DATA = {
     faq: {
         title: 'Preguntas Frecuentes',
         subtitle: 'FAQ',
-        description: '¿Tienes preguntas? Aquí en esta sección te ayudamos a resolverlas.',
+        description: '**¿Tienes preguntas?** Aquí en esta sección te ayudamos a resolverlas.',
         items: [
             {
                 question:
@@ -245,7 +180,7 @@ export const LANDING_PAGES_DATA = {
                     'Manejamos distinta logística para la entrega como lo es: entrega directa con nosotros, cargue con conductores y vehículos externos o si nuestro cliente desea él puede seleccionar el modo como recoge su mercancía y su conductor preferencial.',
             },
             {
-                question: '¿Incrementan medidas de cuidado para el consumidor?',
+                question: '¿Implementan medidas de cuidado para el consumidor?',
                 answer:
                     'Como empresa contamos con lineamientos, parámetros y normatividad establecidas por el Ministerio de Salud, cuidando siempre la inocuidad del alimento, para tener un producto de excelente calidad y brindarle lo mejor a nuestro consumidor.',
             },
