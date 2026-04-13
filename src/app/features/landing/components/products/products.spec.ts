@@ -47,7 +47,7 @@ describe('Products', () => {
   });
 
   it('should have doubled products for marquee', () => {
-    expect(component.doubledProducts().length).toBe(component.products().length * 2);
+    expect(component.doubledProducts().length).toBe(component.products().length * 3);
   });
 
   it('should pause marquee on mouse enter interaction', () => {
