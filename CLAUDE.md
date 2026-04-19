@@ -13,6 +13,8 @@ pnpm test:watch         # Tests in watch mode
 pnpm lint               # ESLint (TS + HTML)
 ```
 
+To run a single test file: `pnpm test -- --reporter=verbose src/app/path/to/file.spec.ts`
+
 Pre-commit hooks (Husky + lint-staged) auto-fix lint and formatting on staged files.
 
 ## Architecture
@@ -21,7 +23,7 @@ Angular 21 SSR site for a fish distribution company. Key stack: Angular zoneless
 
 ### Feature structure
 
-```
+```text
 src/app/
 ├── core/           # Singleton services (SEO, WhatsApp, Navigation), models, app config
 ├── features/
@@ -35,6 +37,7 @@ Features are lazy-loaded. Each feature has a `data-access/` folder with a **faca
 ### State management
 
 No NgRx. State uses Angular signals exclusively:
+
 - Facades hold `signal()` stores and expose `computed()` properties
 - Components use `ChangeDetectionStrategy.OnPush` + zoneless change detection
 - Side effects (e.g., SEO updates on navigation) use `effect()`

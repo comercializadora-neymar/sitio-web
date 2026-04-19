@@ -1,6 +1,6 @@
-import { inject, Injectable, signal, PLATFORM_ID } from '@angular/core';
+import { inject, Injectable, signal } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
-import { isPlatformBrowser, DOCUMENT } from '@angular/common';
+import { DOCUMENT } from '@angular/common';
 import { SeoConfig } from '../models/seo-config.model';
 import { Product } from '../models/product.model';
 
@@ -10,7 +10,6 @@ import { Product } from '../models/product.model';
 export class SeoService {
   private titleService = inject(Title);
   private metaService = inject(Meta);
-  private platformId = inject(PLATFORM_ID);
   private document = inject(DOCUMENT);
 
   // Signal para rastrear el estado actual del SEO si fuera necesario
@@ -115,7 +114,7 @@ export class SeoService {
 
     // Canonical URL
     if (canonical?.trim()) {
-      this.metaService.updateTag({ rel: 'canonical', href: canonical.trim() });
+      this.setCanonicalLink(canonical.trim());
     }
 
     // Robots meta
@@ -157,7 +156,20 @@ export class SeoService {
     if (!url?.trim()) {
       throw new Error('Canonical URL is required');
     }
-    this.metaService.updateTag({ rel: 'canonical', href: url.trim() });
+    this.setCanonicalLink(url.trim());
+  }
+
+  /**
+   * Crea o actualiza la etiqueta <link rel="canonical"> en el head.
+   */
+  private setCanonicalLink(url: string): void {
+    let link = this.document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+    if (!link) {
+      link = this.document.createElement('link') as HTMLLinkElement;
+      link.setAttribute('rel', 'canonical');
+      this.document.head.appendChild(link);
+    }
+    link.setAttribute('href', url);
   }
 
   /**
@@ -178,19 +190,17 @@ export class SeoService {
       throw new Error('Schema object is required');
     }
 
-    if (isPlatformBrowser(this.platformId)) {
-      // Remover schema existente si hay
-      const existingScript = this.document.querySelector('script[type="application/ld+json"]');
-      if (existingScript) {
-        existingScript.remove();
-      }
-
-      // Agregar nuevo schema
-      const script = this.document.createElement('script');
-      script.type = 'application/ld+json';
-      script.textContent = JSON.stringify(schema);
-      this.document.head.appendChild(script);
+    // Remover schema existente si hay
+    const existingScript = this.document.querySelector('script[type="application/ld+json"]');
+    if (existingScript) {
+      existingScript.remove();
     }
+
+    // Agregar nuevo schema
+    const script = this.document.createElement('script');
+    script.type = 'application/ld+json';
+    script.textContent = JSON.stringify(schema);
+    this.document.head.appendChild(script);
   }
 
   /**

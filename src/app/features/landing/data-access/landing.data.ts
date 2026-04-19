@@ -133,7 +133,7 @@ export const LANDING_PAGES_DATA = {
     seo: {
         title: 'Pescado Fresco de Río - Venta al por Mayor y Detal',
         description:
-            'Compra el mejor pescado fresco del río Magdalena. Bagre, Bocachico, Mojarra y más. Comercializadora Neymar en Magangué: calidad, frescura y envíos a toda Colombia.',
+            'Compra pescado fresco del río Magdalena. Bagre, Bocachico, Tilapia y más. Neymar en Magangué: calidad, frescura y envíos a toda Colombia.',
         keywords:
             'pescado fresco, pescado de río, magdalena, magangué, venta de pescado, bagre, bocachico, mojarra, comercializadora de pescado',
         robots: 'index, follow',
