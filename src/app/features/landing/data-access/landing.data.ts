@@ -6,31 +6,40 @@ import { environment } from '../../../../environments/environment';
 
 export const LANDING_PAGES_DATA = {
     hero: {
-        title: 'DEL RÍO A TU MESA\nCON FRESCURA Y TRADICIÓN',
+        badge: '— PESCA ARTESANAL DEL MAGDALENA —',
+        title: 'Del río a tu mesa,\nfrescura que se siente.',
         imageUrl: '/image-hero.webp',
-        imageAlt: 'Atardecer sobre el río Magdalena',
+        imageAlt: 'Atardecer en el río Magdalena desde el punte roncador con vista hacia magangué.',
+        subtitle: 'Bagre, bocachico y tilapia capturados a mano por pescadores de Magangué, Bolívar. Tres generaciones trabajando el río Magdalena.',
         ctaButtons: [
             {
-                label: 'Nuestros Productos',
+                label: 'Pedir por WhatsApp',
                 type: 'primary' as const,
-                href: '#productos',
+                href: 'https://wa.me/+573148058632?text=Hola,%20quisiera%20información',
             },
             {
-                label: 'Nuestra Historia',
+                label: 'Ver catálogo',
                 type: 'secondary' as const,
-                href: '#nosotros',
+                href: '#productos',
             },
         ],
     },
+    trustBar: {
+        items: [
+            { value: '+20 años', label: 'TRADICIÓN' },
+            { value: '+50 aliados', label: 'CLIENTES/PROVEEDORES' },
+            { value: 'Nacional', label: 'COBERTURA' },
+            { value: 'Garantizada', label: 'CADENA DE FRÍO' },
+        ],
+    },
     about: {
-        title: 'Conoce más sobre Comercializadora Neymar',
+        badge: '— NUESTRA HISTORIA —',
+        title: 'Trabajo justo con las familias del río Magdalena',
         description:
-            'Ubicada en **Magangué, Bolívar**, esta comercializadora se especializa en pescado fresco del **Río Magdalena** (como bagre, bocachico y mojarra). Nuestro modelo de negocio se basa en un **vínculo directo con pescadores artesanales**, promoviendo el comercio justo, la sostenibilidad y el desarrollo de la comunidad local.',
+            'Compramos directo a pescadores artesanales de Magangué. Sin intermediarios, con precios justos y respetando los ciclos del río Magdalena.',
         imageUrl: '/image-about.webp',
-        imageAlt: 'Productos frescos del río',
-        commitmentsTitle: 'Nuestros Compromisos',
-        commitmentsDescription:
-            'Nuestro compromiso es con la calidad, la sostenibilidad y el apoyo a las comunidades de pescadores locales en Magangué, corazón de la pesca en Colombia.\n\nBuscamos ser un aliado estratégico que optimice la cadena de suministro, asegurando que la riqueza de nuestra región llegue con la máxima eficiencia y frescura a cada destino.',
+        imageAlt: 'Local principal de Comercializadora Neymar dentro de Fundepesca durante un dia te trabajo.',
+        linkText: 'link text →',
         commitments: [
             {
                 icon: 'verified' as const,
@@ -45,7 +54,7 @@ export const LANDING_PAGES_DATA = {
                     'Al comprarnos, apoyas directamente a las familias de pescadores artesanales de Magangué y sus alrededores.',
             },
             {
-                icon: 'localShipping' as const,
+                icon: 'local_shipping' as const,
                 title: 'Logística Confiable',
                 description:
                     'Garantizamos la cadena de frío con flota de camiones propios para una entrega puntual y segura en todo el país.',
@@ -53,9 +62,9 @@ export const LANDING_PAGES_DATA = {
         ],
     },
     products: {
-        title: 'Nuestro Pescado Fresco: Bagre, Bocachico, Tilapía y más',
-        description:
-            'Desde las riberas de **Magangué**, descubre nuestra selección de pescados frescos de río, capturados con cuidado artesanal para garantizar la mejor calidad en su mesa. Más que un producto, ofrecemos el fruto de un trabajo **sostenible** que honra la riqueza del **Río Magdalena** y apoya directamente el bienestar de nuestros pescadores y la economía de nuestra región.',
+        badge: '— NUESTRO CATÁLOGO —',
+        title: 'Pescados frescos del día',
+        description: '',
         defaultImage: '/product-default.webp',
         items: [
             {
@@ -88,44 +97,41 @@ export const LANDING_PAGES_DATA = {
         ] as Product[],
     },
     services: {
-        title: 'Nuestros Servicios',
-        description:
-            'Ofrecemos **soluciones integrales** para la comercialización de productos del **Río Magdalena**, adaptándonos con precisión a las necesidades de cada cliente y garantizando un servicio de excelencia.',
+        badge: '— CÓMO TE ATENDEMOS —',
+        title: 'Tres formas de comprar',
+        description: '',
         items: [
             {
-                icon: 'localShipping',
-                title: 'Venta al por Mayor',
-                description:
-                    'Ofrecemos precios competitivos y volumen para distribuidores, comerciantes y restaurantes. Garantizamos frescura y entrega a tiempo para su negocio.',
+                icon: 'handshake',
+                title: 'Por mayor',
+                description: 'Restaurantes y distribuidores. Precios por volumen.',
                 theme: {
-                    containerBorder: 'border-sky-100',
-                    containerShadow: 'shadow-sky-900/5',
-                    iconBg: 'bg-sky-50',
-                    iconColor: 'text-neymar-blue',
+                    containerBorder: 'border-t-4 border-naranja',
+                    containerShadow: '',
+                    iconBg: 'bg-transparent',
+                    iconColor: 'text-naranja',
                 },
             },
             {
                 icon: 'shopping_bag',
-                title: 'Venta al Detal',
-                description:
-                    'Atención personalizada para consumidores finales. Incluye preparación, limpieza y empaque especial para que disfrute del mejor pescado en casa.',
+                title: 'Al detal',
+                description: 'Limpio, escamado y empacado. Listo para cocinar.',
                 theme: {
-                    containerBorder: 'border-orange-100',
-                    containerShadow: 'shadow-orange-900/5',
-                    iconBg: 'bg-orange-50',
-                    iconColor: 'text-neymar-orange',
+                    containerBorder: 'border-t-4 border-naranja',
+                    containerShadow: '',
+                    iconBg: 'bg-transparent',
+                    iconColor: 'text-naranja',
                 },
             },
             {
-                icon: 'map',
-                title: 'Logística y Entrega Eficiente',
-                description:
-                    'Entregas rápidas y confiables en ciudades principales de Colombia. ¡Domicilios gratuitos en Magangué y zonas cercanas!',
+                icon: 'local_shipping',
+                title: 'Envíos',
+                description: 'Cadena de frío nacional. Domicilio gratis en Magangué.',
                 theme: {
-                    containerBorder: 'border-emerald-100',
-                    containerShadow: 'shadow-emerald-900/5',
-                    iconBg: 'bg-emerald-50',
-                    iconColor: 'text-emerald-600',
+                    containerBorder: 'border-t-4 border-naranja',
+                    containerShadow: '',
+                    iconBg: 'bg-transparent',
+                    iconColor: 'text-naranja',
                 },
             },
         ] as Service[],
@@ -140,8 +146,44 @@ export const LANDING_PAGES_DATA = {
         canonical: 'https://comercializadora-neymar.com/',
     } as SeoConfig,
     map: {
+        badge: '— VISÍTANOS —',
+        title: 'Dónde encontrarnos',
         embedUrl:
             `https://www.google.com/maps/embed/v1/place?key=${environment.googleMapsApiKey}&q=Comercializadora+Neymar+-+Pesquera+y+Distribuci%C3%B3n`,
+        directionsUrl:
+            'https://www.google.com/maps/dir/?api=1&destination=Comercializadora+Neymar+Magangu%C3%A9+Bol%C3%ADvar',
+        placeName: 'Nuestra sede',
+        cityRegion: '(vía a Yati), Bolívar',
+    },
+    testimonials: {
+        badge: '— TESTIMONIOS —',
+        title: 'Lo que dicen nuestros clientes',
+        items: [
+            {
+                name: 'Restaurante Típico',
+                city: 'Magangué, Bolívar',
+                text: 'La frescura del pescado es incomparable. Nuestros clientes notan la diferencia.',
+                imageUrl: '/testimonial-1.webp',
+            },
+            {
+                name: 'Mercado Central',
+                city: 'Cartagena',
+                text: 'Entrega rápida y producto de calidad. Cumplidos siempre.',
+                imageUrl: '/testimonial-2.webp',
+            },
+            {
+                name: 'Chef Hogar',
+                city: 'Barranquilla',
+                text: 'Apoyo directo a los pescadores. Es lo que buscábamos.',
+                imageUrl: '/testimonial-3.webp',
+            },
+        ],
+    },
+    ctaFinal: {
+        title: '¿Listo para hacer tu pedido?',
+        subtitle: 'Respondemos en minutos por WhatsApp',
+        ctaText: 'Escríbenos ahora',
+        ctaLink: 'https://wa.me/+573148058632?text=Hola,%20quisiera%20información',
     },
     faq: {
         title: 'Preguntas Frecuentes',

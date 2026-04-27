@@ -1,8 +1,11 @@
 import { ChangeDetectionStrategy, Component, inject, effect } from '@angular/core';
 import { Hero } from '../../components/hero/hero';
-import { About } from '../../components/about/about';
+import { TrustBarComponent } from '../../components/trust-bar/trust-bar';
 import { Products } from '../../components/products/products';
+import { About } from '../../components/about/about';
 import { Services } from '../../components/services/services';
+import { TestimonialsComponent } from '../../components/testimonials/testimonials';
+import { CtaFinalComponent } from '../../components/cta-final/cta-final';
 import { MapComponent } from '../../components/map/map';
 import { Faq } from '../../components/faq/faq';
 import { SeoService } from '../../../../core/services/seo.service';
@@ -12,14 +15,17 @@ import { LandingFacade } from '../../data-access/landing.facade';
   selector: 'app-landing',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [Hero, About, Products, Services, MapComponent, Faq],
+  imports: [Hero, TrustBarComponent, Products, About, Services, TestimonialsComponent, CtaFinalComponent, MapComponent, Faq],
   template: `
     <app-hero></app-hero>
+    <app-trust-bar></app-trust-bar>
     <app-products id="productos"></app-products>
     <app-about id="nosotros"></app-about>
     <app-services id="servicios"></app-services>
+    <app-testimonials></app-testimonials>
     <app-faq id="faq"></app-faq>
-    <app-map id="ubicacion"></app-map>
+    <app-map></app-map>
+    <app-cta-final></app-cta-final>
   `,
 })
 export class Landing {

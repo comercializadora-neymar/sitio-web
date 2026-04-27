@@ -11,53 +11,55 @@ import { NavigationService } from '../../../core/services/navigation.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     '(window:resize)': 'onResize($event)',
-    '[class.header-active]': 'isOpen()',
   },
-
   imports: [Brand, SvgIconComponent, RouterLink],
   template: `
-    <nav
-      class="h-[70px] relative w-full px-6 md:px-16 lg:px-24 xl:px-32 flex items-center justify-between bg-white text-gray-700 shadow-[0px_4px_25px_0px_#0000000D] transition-all"
-    >
-      <a routerLink="/" class="text-indigo-600 z-30">
+    <nav class="h-20 w-full  bg-crema text-marino shadow-sm transition-all">
+    <div class="max-w-6xl mx-auto flex items-center justify-between h-full not-xl:px-4"> 
+    <!-- Logo -->
+      <a routerLink="/" class="z-30 shrink-0">
         <app-brand [isSmall]="true"></app-brand>
       </a>
 
-      <ul class="md:flex hidden items-center gap-10">
+      <!-- Desktop Nav -->
+      <ul class="hidden md:flex items-center gap-8 text-sm font-sans font-semibold">
         @for (item of appInfo.navItems; track item.href) {
           <li>
             <a
               [href]="item.href"
-              [attr.aria-label]="item.ariaLabel"
               (click)="scrollToSection($event, item.href)"
-              class="hover:text-neymar-orange transition-colors cursor-pointer"
-              >{{ item.title }}</a
+              class="text-marino hover:text-naranja transition-colors"
             >
+              {{ item.title }}
+            </a>
           </li>
         }
       </ul>
 
-      <button
-        type="button"
-        (click)="scrollToSection($event, appInfo.helpButton.href)"
-        [attr.aria-label]="appInfo.helpButton.ariaLabel"
-        class="bg-white text-gray-600 border border-gray-300 md:inline hidden text-sm hover:bg-gray-50 active:scale-95 transition-all w-40 h-11 rounded-full cursor-pointer"
+      <!-- Desktop Help Button -->
+      <a
+        href="#faq"
+        class="hidden md:inline-block bg-naranja hover:bg-naranja-oscuro text-white font-sans font-semibold py-2.5 px-6 rounded-full transition-colors text-sm"
       >
         {{ appInfo.helpButton.title }}
-      </button>
+      </a>
 
+      <!-- Mobile Menu Button -->
       <button
         (click)="toggleMenu()"
         type="button"
-        class="inline-block md:hidden relative z-60 p-2 active:scale-90 transition cursor-pointer border-none bg-transparent"
+        class="inline-block md:hidden relative z-50 p-2 active:scale-90 transition border-none bg-transparent"
+        [attr.aria-expanded]="isOpen()"
+        aria-label="Menu"
       >
         @if (!isOpen()) {
-          <app-svg-icon icon="menu" ariaLabel="Menu icono" size="32px"></app-svg-icon>
+          <app-svg-icon icon="menu" size="28px" [color]="'#1E3A7B'"></app-svg-icon>
         } @else {
-          <app-svg-icon icon="close" ariaLabel="Menu icono" size="32px"></app-svg-icon>
+          <app-svg-icon icon="close" size="28px" [color]="'#1E3A7B'"></app-svg-icon>
         }
       </button>
 
+      <!-- Mobile Menu -->
       <div
         [class.translate-y-0]="isOpen()"
         [class.opacity-100]="isOpen()"
@@ -67,30 +69,30 @@ import { NavigationService } from '../../../core/services/navigation.service';
         [class.-translate-y-4]="!isOpen()"
         [class.pointer-events-none]="!isOpen()"
         [class.invisible]="!isOpen()"
-        class="absolute top-[70px] left-0 w-full bg-white p-6 md:hidden shadow-xl border-t border-gray-100 transition-all duration-300 ease-in-out z-50"
+        class="absolute top-20 left-0 w-full bg-crema border-b border-beige p-6 md:hidden shadow-lg transition-all duration-300 ease-in-out z-40"
       >
-        <ul class="flex flex-col space-y-4">
+        <ul class="flex flex-col space-y-3 mb-6">
           @for (item of appInfo.navItems; track item.href) {
             <li>
               <a
                 (click)="scrollToSection($event, item.href); closeMenu()"
                 [href]="item.href"
-                [attr.aria-label]="item.ariaLabel"
-                class="text-sm block py-2 hover:text-indigo-600 transition-colors cursor-pointer"
-                >{{ item.title }}</a
+                class="block py-2 text-marino hover:text-naranja transition-colors text-sm font-sans font-semibold"
               >
+                {{ item.title }}
+              </a>
             </li>
           }
         </ul>
         <a
-          [href]="appInfo.helpButton.href"
-          [attr.aria-label]="appInfo.helpButton.ariaLabel"
-          (click)="scrollToSection($event, appInfo.helpButton.href); closeMenu()"
-          class="bg-neymar-blue text-white mt-6 text-sm hover:bg-neymar-orange active:scale-95 transition-all w-full h-11 rounded-full cursor-pointer flex items-center justify-center"
+          href="#faq"
+          (click)="closeMenu()"
+          class="block w-full bg-naranja hover:bg-naranja-oscuro text-white py-3 px-4 rounded text-center font-sans font-semibold transition-colors text-sm"
         >
           {{ appInfo.helpButton.title }}
         </a>
       </div>
+    </div>
     </nav>
   `,
 })

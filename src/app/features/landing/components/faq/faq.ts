@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { SvgIconComponent } from '../../../../shared/icons/svg-icon.component';
 import { FadeInUpDirective } from '../../../../shared/directives/fade-in-up.directive';
@@ -10,80 +10,77 @@ import { LandingFacade } from '../../data-access/landing.facade';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CommonModule, SvgIconComponent, FadeInUpDirective],
   template: `
-    <section class="flex flex-col items-center text-center px-4 py-16">
-      <p
-        class="text-base font-medium text-slate-600"
-        appFadeInUp
-      >
-        {{ appInfo().subtitle }}
-      </p>
-      <h2
-        class="text-3xl md:text-4xl font-semibold mt-2 text-slate-900"
-        appFadeInUp
-        [delay]="100"
-      >
-        {{ appInfo().title }}
-      </h2>
-      <p
-        class="text-lg text-slate-600 mt-4 max-w-7xl text-justify tracking-tight leading-relaxed"
-        appFadeInUp
-        [delay]="200"
-        [innerHTML]="formattedDescription()"
-      >
-      </p>
+    <section id="faq" class="bg-crema py-16 sm:py-20 px-6 sm:px-8 lg:px-12">
+      <div class="max-w-4xl mx-auto">
+        <!-- Header -->
+        <div class="text-center mb-16 sm:mb-20">
+          <p appFadeInUp class="text-marron-suave text-xs sm:text-sm font-sans font-semibold uppercase tracking-widest mb-3" appFadeInUp>
+            FAQ
+          </p>
+          <h2 appFadeInUp class="text-3xl sm:text-4xl font-serif font-bold text-marino mb-4">
+            {{ faqData().title }}
+          </h2>
+          <p appFadeInUp class="text-marron-claro text-base max-w-2xl mx-auto leading-relaxed">
+            {{ faqData().description }}
+          </p>
+        </div>
 
-      <div class="max-w-7xl w-full mt-10 flex flex-col gap-4 items-start text-left">
-        @for (item of appInfo().items; track $index) {
-          <div
-            class="flex flex-col items-start w-full group"
-            appFadeInUp
-            [delay]="200 + ($index * 10)"
-          >
-            <button
-              type="button"
-              (click)="toggle($index)"
-              class="flex items-center justify-between w-full cursor-pointer bg-gradient-to-r from-indigo-50 to-white border border-slate-200 p-4 rounded hover:shadow-sm transition-all text-left"
-              [attr.aria-expanded]="openIndex() === $index"
-            >
-              <h3 class="text-sm font-medium text-slate-900">{{ item.question }}</h3>
-              <app-svg-icon
-                icon="arrowDropDown"
-                size="18px"
-                class="transition-transform duration-500 ease-in-out text-slate-700"
-                [class.rotate-180]="openIndex() === $index"
-              />
-            </button>
+        <!-- Accordion -->
+        <div class="space-y-4 sm:space-y-5">
+          @for (item of faqData().items; track $index; let i = $index) {
             <div
-              class="grid transition-all duration-500 ease-in-out w-full"
-              [class.grid-rows-[1fr]]="openIndex() === $index"
-              [class.grid-rows-[0fr]]="openIndex() !== $index"
-              [class.opacity-100]="openIndex() === $index"
-              [class.opacity-0]="openIndex() !== $index"
+              appFadeInUp
+              [delay]="i * 50"
+              class="bg-white rounded-lg border border-beige overflow-hidden hover:shadow-md transition-shadow duration-300"
             >
-              <div class="overflow-hidden">
-                <p class="text-sm text-slate-600 px-4 pt-4 pb-2">{{ item.answer }}</p>
+              <button
+                type="button"
+                (click)="toggle(i)"
+                class="w-full flex items-start sm:items-center justify-between px-6 sm:px-8 py-5 sm:py-6 text-left hover:bg-crema/50 transition-colors duration-200"
+                [attr.aria-expanded]="openIndex() === i"
+                [attr.aria-controls]="'faq-answer-' + i"
+              >
+                <h3 class="text-sm sm:text-base lg:text-lg font-serif font-bold text-marino pr-4 flex-1">
+                  {{ item.question }}
+                </h3>
+                <div class="flex-shrink-0 mt-1 sm:mt-0">
+                  <app-svg-icon
+                    icon="arrowDropDown"
+                    size="24px"
+                    [color]="'#F0781E'"
+                    class="transition-transform duration-300"
+                    [class.rotate-180]="openIndex() === i"
+                    [attr.aria-hidden]="true"
+                  />
+                </div>
+              </button>
+
+              <!-- Answer -->
+              <div
+                class="grid transition-all duration-300 ease-in-out overflow-hidden"
+                [class.grid-rows-[1fr]]="openIndex() === i"
+                [class.grid-rows-[0fr]]="openIndex() !== i"
+                [attr.id]="'faq-answer-' + i"
+              >
+                <div class="overflow-hidden">
+                  <div class="px-6 sm:px-8 py-5 sm:py-6 border-t border-beige text-marron-claro text-sm sm:text-base leading-relaxed">
+                    {{ item.answer }}
+                  </div>
+                </div>
               </div>
             </div>
-          </div>
-        }
+          }
+        </div>
       </div>
     </section>
   `,
-  styles: [
-    `
-      :host {
-        display: block;
-      }
-    `,
-  ],
 })
 export class Faq {
   private readonly landingFacade = inject(LandingFacade);
-  readonly appInfo = this.landingFacade.faq;
-  readonly openIndex = signal<number | null>(null);
-  readonly formattedDescription = computed(() => this.appInfo().description.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>'));
+  readonly faqData = this.landingFacade.faq;
+  openIndex = signal<number | null>(null);
 
   toggle(index: number) {
-    this.openIndex.update((current) => (current === index ? null : index));
+    this.openIndex.set(this.openIndex() === index ? null : index);
   }
 }

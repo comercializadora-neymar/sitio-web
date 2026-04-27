@@ -7,58 +7,108 @@ import {
 } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { InfoFacade } from '../../data-access/info.facade';
-import { ViewportScroller } from '@angular/common';
+import { ViewportScroller, CommonModule } from '@angular/common';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { SeoService } from '../../../../core/services/seo.service';
 import { SvgIconComponent } from '../../../../shared/icons/svg-icon.component';
 
 @Component({
   selector: 'app-info-detail-page',
-  imports: [RouterLink, SvgIconComponent],
+  standalone: true,
+  imports: [RouterLink, SvgIconComponent, CommonModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="w-full py-14">
-      <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+    <div class="w-full bg-crema min-h-screen py-12 sm:py-16 px-6 sm:px-8 lg:px-12">
+      <div class="max-w-4xl mx-auto">
         <!-- Breadcrumb -->
-        <nav
-          class="flex flex-wrap items-center space-x-2 text-sm text-gray-700 font-medium mb-8"
-          aria-label="Breadcrumb"
-        >
-          <a routerLink="/" class="hover:text-neymar-blue transition-colors underline-offset-4 hover:underline" aria-label="Inicio">
-            <app-svg-icon icon="home" size="28px" viewBox="home" class="flex" />
+        <nav class="flex flex-wrap items-center gap-2 text-sm text-marron-claro mb-10" aria-label="Breadcrumb">
+          <a
+            routerLink="/"
+            class="flex items-center gap-1 hover:text-naranja transition-colors"
+            aria-label="Inicio"
+          >
+            <app-svg-icon icon="home" size="20px" />
+            <span>Inicio</span>
           </a>
-
-          <app-svg-icon icon="slash" size="18px" viewBox="slash" class="text-gray-500" />
-
+          <span class="text-marron-suave">/</span>
           <span class="cursor-default">Información</span>
-
-          <app-svg-icon icon="slash" size="18px" viewBox="slash" class="text-gray-500" />
-
+          <span class="text-marron-suave">/</span>
           @if (infoPage()) {
-            <span class="text-[#b45309] font-bold">{{ infoPage()?.title }}</span>
-          } @else {
-            <div class="h-4 w-24 bg-gray-200 animate-pulse rounded"></div>
+            <span class="font-semibold text-naranja">{{ infoPage()?.title }}</span>
           }
         </nav>
 
         @if (infoPage()) {
-          <article class="bg-white rounded-lg shadow overflow-hidden p-6 sm:p-8">
-            <header class="mb-3">
-              <h1 class="text-3xl sm:text-4xl text-pretty font-bold tracking-tight text-va-primary">
+          <article class="bg-white rounded-lg border border-beige overflow-hidden">
+            <!-- Header -->
+            <header class="bg-marino py-8 px-6 sm:px-8 text-crema">
+              <h1 class="text-3xl sm:text-4xl font-serif font-bold mb-2">
                 {{ infoPage()?.title }}
               </h1>
-              <h2 class="mt-2 text-lg sm:text-xl text-gray-600">
+              <p class="text-crema/80 text-base">
                 {{ infoPage()?.subtitle }}
-              </h2>
+              </p>
             </header>
 
-            <div
-              class="prose prose-lg max-w-none pt-6 border-t border-gray-200"
-              [innerHTML]="infoPage()?.content"
-            ></div>
+            <!-- Content -->
+            <div class="p-6 sm:p-10 max-w-none" [innerHTML]="infoPage()?.content" style="
+              color: #4A3F2F;
+              line-height: 1.8;
+            "></div>
+
+            <style>
+              :host ::ng-deep {
+                h2 {
+                  font-size: 1.875rem;
+                  font-family: 'Playfair Display', Georgia, serif;
+                  font-weight: bold;
+                  color: #1E3A7B;
+                  margin-top: 2rem;
+                  margin-bottom: 1rem;
+                }
+                h3 {
+                  font-size: 1.25rem;
+                  font-family: 'Playfair Display', Georgia, serif;
+                  font-weight: bold;
+                  color: #1E3A7B;
+                  margin-top: 1.5rem;
+                  margin-bottom: 0.75rem;
+                }
+                p {
+                  color: #6B5F4A;
+                  margin-bottom: 1rem;
+                }
+                ul, ol {
+                  color: #6B5F4A;
+                  margin-bottom: 1rem;
+                  padding-left: 1.5rem;
+                }
+                li {
+                  margin-bottom: 0.5rem;
+                }
+                strong {
+                  font-weight: 600;
+                  color: #1E3A7B;
+                }
+                code {
+                  background-color: #EFE8D9;
+                  padding: 0.25rem 0.5rem;
+                  border-radius: 0.25rem;
+                  font-size: 0.875rem;
+                }
+                pre {
+                  background-color: #EFE8D9;
+                  padding: 1rem;
+                  border-radius: 0.5rem;
+                  overflow-x: auto;
+                }
+              }
+            </style>
           </article>
         } @else {
-          <p class="text-center text-gray-700">Cargando Información...</p>
+          <div class="bg-white rounded-lg border border-beige p-12 text-center">
+            <p class="text-marron-claro">Cargando Información...</p>
+          </div>
         }
       </div>
     </div>
@@ -93,7 +143,5 @@ export class InfoDetailPage {
         this.seoService.updateSeo(page.seo);
       }
     });
-
   }
-
 }
