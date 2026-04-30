@@ -16,6 +16,7 @@ import { vi } from 'vitest';
 class MockSvgIconComponent {
   icon = input<string>('');
   size = input<string>('');
+  color = input<string>('');
 }
 
 @Directive({
@@ -53,6 +54,11 @@ describe('Landing', () => {
       services: signal(LANDING_PAGES_DATA.services),
       map: signal(LANDING_PAGES_DATA.map),
       faq: signal(LANDING_PAGES_DATA.faq),
+      trustBar: signal(LANDING_PAGES_DATA.trustBar),
+      testimonials: signal(LANDING_PAGES_DATA.testimonials),
+      ctaFinal: signal(LANDING_PAGES_DATA.ctaFinal),
+      productItems: signal(LANDING_PAGES_DATA.products.items),
+      serviceItems: signal(LANDING_PAGES_DATA.services.items),
     };
 
     // Mock IntersectionObserver

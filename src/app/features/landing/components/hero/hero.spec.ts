@@ -53,13 +53,13 @@ describe('Hero', () => {
     const img = compiled.querySelector('img');
     expect(img).toBeTruthy();
     expect(img?.getAttribute('src')).toBeTruthy();
-    expect(img?.getAttribute('alt')).toBe('Atardecer sobre el río Magdalena');
+    expect(img?.getAttribute('alt')).toBe('Atardecer en el río Magdalena desde el punte roncador con vista hacia magangué.');
   });
 
   it('should render title', () => {
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.textContent).toContain('DEL RÍO A TU MESA');
+    expect(compiled.textContent).toContain('Del río a tu mesa');
   });
 
   it('should call NavigationService.scrollToSection when button is clicked', () => {

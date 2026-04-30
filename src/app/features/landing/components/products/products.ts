@@ -39,7 +39,7 @@ import { SeoService } from '../../../../core/services/seo.service';
                 <img
                   [ngSrc]="product.image || productsData().defaultImage"
                   [appFallbackImage]="productsData().defaultImage"
-                  [alt]="product.name"
+                  [alt]="product.imageAlt || product.name"
                   width="300"
                   height="200"
                   class="w-full h-full object-cover"

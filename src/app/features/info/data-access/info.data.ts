@@ -25,15 +25,33 @@ export const INFO_PAGES_DATA: InfoPage[] = [
     `,
     seo: {
       title: 'Políticas de Privacidad',
-      description: 'Políticas de Privacidad de la Comercializadora Neymar.',
-      keywords: 'Políticas de Privacidad, Comercializadora Neymar, pescado fresco, Magangué',
+      description: 'Políticas de Privacidad de Comercializadora Neymar. Protegemos tus datos según Ley 1581 de 2012. Conoce nuestras políticas de tratamiento de información personal.',
+      keywords: 'políticas de privacidad, comercializadora neymar, protección de datos, GDPR, ley 1581 de 2012',
+      canonical: 'https://comercializadora-neymar.com/info/politicas-de-privacidad/',
+      robots: 'index, follow',
       schema: {
         "@context": "https://schema.org",
-        "@type": "WebPage",
-        "name": "Políticas de Privacidad - Comercializadora Neymar",
-        "description": "Información sobre el tratamiento de datos personales en Comercializadora Neymar.",
-        "breadcrumb": "Inicio > Información > Políticas de Privacidad",
-        "specialty": "PrivacyPolicy"
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Inicio",
+            "item": "https://comercializadora-neymar.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Información",
+            "item": "https://comercializadora-neymar.com/info/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Políticas de Privacidad",
+            "item": "https://comercializadora-neymar.com/info/politicas-de-privacidad/"
+          }
+        ]
       }
     },
   },
@@ -65,13 +83,33 @@ export const INFO_PAGES_DATA: InfoPage[] = [
     `,
     seo: {
       title: 'Términos y Condiciones',
-      description: 'Términos y Condiciones de la Comercializadora Neymar.',
-      keywords: 'Términos y Condiciones, Comercializadora Neymar, logística, ventas Magangué',
+      description: 'Términos y Condiciones de Comercializadora Neymar. Modalidades de venta, empaque, logística y estructura de precios para productos pesqueros.',
+      keywords: 'términos y condiciones, comercializadora neymar, venta de pescado, logística, envío, cavas, empaque',
+      canonical: 'https://comercializadora-neymar.com/info/terminos-y-condiciones/',
+      robots: 'index, follow',
       schema: {
         "@context": "https://schema.org",
-        "@type": "WebPage",
-        "name": "Términos y Condiciones - Comercializadora Neymar",
-        "description": "Reglas y condiciones comerciales para la compra y logística de productos pesqueros."
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Inicio",
+            "item": "https://comercializadora-neymar.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Información",
+            "item": "https://comercializadora-neymar.com/info/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Términos y Condiciones",
+            "item": "https://comercializadora-neymar.com/info/terminos-y-condiciones/"
+          }
+        ]
       }
     },
   },
@@ -95,13 +133,33 @@ export const INFO_PAGES_DATA: InfoPage[] = [
     `,
     seo: {
       title: 'Aviso Legal',
-      description: 'Información institucional y legal de la empresa Comercializadora Neymar.',
-      keywords: 'aviso legal, comercializadora neymar, NIT, razón social',
+      description: 'Aviso Legal de Comercializadora Neymar. NIT 900.123.456-7, sede en Magangué, Bolívar. Información institucional y propiedad intelectual.',
+      keywords: 'aviso legal, comercializadora neymar, NIT, razón social, propiedad intelectual, derechos reservados',
+      canonical: 'https://comercializadora-neymar.com/info/aviso-legal/',
+      robots: 'index, follow',
       schema: {
         "@context": "https://schema.org",
-        "@type": "WebPage",
-        "name": "Aviso Legal - Comercializadora Neymar",
-        "description": "Identificación legal y propiedad intelectual de Comercializadora Neymar."
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Inicio",
+            "item": "https://comercializadora-neymar.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Información",
+            "item": "https://comercializadora-neymar.com/info/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Aviso Legal",
+            "item": "https://comercializadora-neymar.com/info/aviso-legal/"
+          }
+        ]
       }
     },
   },

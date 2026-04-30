@@ -11,6 +11,15 @@ describe('Products', () => {
   let fixture: ComponentFixture<Products>;
 
   beforeEach(async () => {
+    // Mock IntersectionObserver
+    class MockIntersectionObserver {
+      observe = vi.fn();
+      unobserve = vi.fn();
+      disconnect = vi.fn();
+      takeRecords = vi.fn();
+    }
+    window.IntersectionObserver = MockIntersectionObserver as unknown as typeof IntersectionObserver;
+
     const mockLandingFacade = {
       products: signal(LANDING_PAGES_DATA.products),
       productItems: computed(() => LANDING_PAGES_DATA.products.items)

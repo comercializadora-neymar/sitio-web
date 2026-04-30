@@ -77,20 +77,20 @@ describe('InfoDetailPage', () => {
     });
 
     it('should render the breadcrumb with correct title', () => {
-        const breadcrumbTitle = fixture.debugElement.query(By.css('span.font-bold')).nativeElement;
+        const breadcrumbTitle = fixture.debugElement.query(By.css('span.font-semibold')).nativeElement;
         expect(breadcrumbTitle.textContent).toContain(testPage.title);
     });
 
     it('should render page title and subtitle', () => {
         const title = fixture.debugElement.query(By.css('h1')).nativeElement;
-        const subtitle = fixture.debugElement.query(By.css('h2')).nativeElement;
+        const subtitle = fixture.debugElement.query(By.css('header p')).nativeElement;
 
         expect(title.textContent).toContain(testPage.title);
         expect(subtitle.textContent).toContain(testPage.subtitle);
     });
 
     it('should render page content', () => {
-        const content = fixture.debugElement.query(By.css('.prose')).nativeElement;
+        const content = fixture.debugElement.query(By.css('.max-w-none')).nativeElement;
         expect(content.innerHTML).toContain(testPage.content);
     });
 

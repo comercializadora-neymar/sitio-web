@@ -50,13 +50,13 @@ describe('Services', () => {
   it('should render title from landing.data', () => {
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.textContent).toContain('Nuestros Servicios');
+    expect(compiled.textContent).toContain('Tres formas de comprar');
   });
 
   it('should render all service cards', () => {
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    const serviceCards = compiled.querySelectorAll('.flex.flex-col.text-center');
+    const serviceCards = compiled.querySelectorAll('.bg-arena.rounded-lg');
     expect(serviceCards.length).toBe(component.servicesData().items.length);
   });
 

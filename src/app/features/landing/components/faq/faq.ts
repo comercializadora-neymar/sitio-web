@@ -1,8 +1,9 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal, effect } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { SvgIconComponent } from '../../../../shared/icons/svg-icon.component';
 import { FadeInUpDirective } from '../../../../shared/directives/fade-in-up.directive';
 import { LandingFacade } from '../../data-access/landing.facade';
+import { SeoService } from '../../../../core/services/seo.service';
 
 @Component({
   selector: 'app-faq',
@@ -77,8 +78,19 @@ import { LandingFacade } from '../../data-access/landing.facade';
 })
 export class Faq {
   private readonly landingFacade = inject(LandingFacade);
+  private readonly seoService = inject(SeoService);
+  
   readonly faqData = this.landingFacade.faq;
   openIndex = signal<number | null>(null);
+
+  constructor() {
+    effect(() => {
+      const items = this.faqData().items;
+      if (items && items.length > 0) {
+        this.seoService.setFaqSchema(items);
+      }
+    });
+  }
 
   toggle(index: number) {
     this.openIndex.set(this.openIndex() === index ? null : index);

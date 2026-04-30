@@ -53,7 +53,7 @@ describe('About', () => {
   it('should render title', () => {
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.textContent).toContain('Comercializadora Neymar');
+    expect(compiled.textContent).toContain('Trabajo justo con las familias');
   });
 
   it('should render image with correct alt text', () => {
@@ -61,6 +61,6 @@ describe('About', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     const img = compiled.querySelector('img');
     expect(img).toBeTruthy();
-    expect(img?.getAttribute('alt')).toBe('Productos frescos del río');
+    expect(img?.getAttribute('alt')).toBe('Local principal de Comercializadora Neymar dentro de Fundepesca durante un dia te trabajo.');
   });
 });

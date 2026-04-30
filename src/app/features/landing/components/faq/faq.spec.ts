@@ -17,6 +17,7 @@ import { FadeInUpDirective } from '../../../../shared/directives/fade-in-up.dire
 class MockSvgIconComponent {
   icon = input<string>('');
   size = input<string>('');
+  color = input<string>('');
 }
 
 @Directive({
@@ -67,10 +68,10 @@ describe('Faq', () => {
 
   it('should render title, subtitle and description', () => {
     const title = fixture.debugElement.query(By.css('h2')).nativeElement;
-    const subtitle = fixture.debugElement.query(By.css('p.font-medium')).nativeElement;
+    const description = fixture.debugElement.query(By.css('p.text-marron-claro')).nativeElement;
 
     expect(title.textContent).toContain(LANDING_PAGES_DATA.faq.title);
-    expect(subtitle.textContent).toContain(LANDING_PAGES_DATA.faq.subtitle);
+    expect(description.textContent).toContain(LANDING_PAGES_DATA.faq.description);
   });
 
   it('should render all faq items', () => {

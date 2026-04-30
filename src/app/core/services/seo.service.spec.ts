@@ -127,7 +127,7 @@ describe('SeoService', () => {
 
   it('should call addStructuredData method', () => {
     const schema = { '@context': 'https://schema.org', '@type': 'WebPage' };
-    expect(() => service.addStructuredData(schema)).not.toThrow();
+    expect(() => service.addStructuredData('test', schema)).not.toThrow();
   });
 
   it('should throw error for empty canonical in setCanonical', () => {
@@ -139,7 +139,7 @@ describe('SeoService', () => {
   });
 
   it('should throw error for null schema in addStructuredData', () => {
-    expect(() => service.addStructuredData(null as unknown as object)).toThrow(
+    expect(() => service.addStructuredData('test', null as unknown as Record<string, unknown>)).toThrow(
       'Schema object is required',
     );
   });

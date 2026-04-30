@@ -87,6 +87,8 @@ export class SeoService {
     },
   };
 
+  private schemas = new Map<string, Record<string, unknown>>();
+
   /**
    * Actualiza las meta tags SEO dinámicamente.
    * Nota: Estos meta tags sobrescriben los valores por defecto en index.html para SEO dinámico.
@@ -101,7 +103,7 @@ export class SeoService {
     }
 
     this.currentSeo.set(config);
-    const { title, description, image, keywords, canonical, robots, schema, lang } = config;
+    const { title, description, image, keywords, canonical, robots, schema, lang, datePublished, dateModified } = config;
 
     // Título de la página
     this.titleService.setTitle(`${title.trim()} | Comercializadora Neymar`);
@@ -139,9 +141,20 @@ export class SeoService {
     this.metaService.updateTag({ name: 'twitter:title', content: title.trim() });
     this.metaService.updateTag({ name: 'twitter:description', content: description.trim() });
 
+    // WebPage Schema
+    const webPageSchema: Record<string, unknown> = {
+      '@type': 'WebPage',
+      'name': title.trim(),
+      'description': description.trim(),
+      'url': canonical?.trim() || this.document.location.href,
+    };
+    if (datePublished) webPageSchema['datePublished'] = datePublished;
+    if (dateModified) webPageSchema['dateModified'] = dateModified;
+    this.addStructuredData('webpage', webPageSchema);
+
     // Structured Data (JSON-LD)
     if (schema) {
-      this.addStructuredData(schema);
+      this.addStructuredData('custom', schema as Record<string, unknown>);
     } else {
       // Si la página NO tiene un schema específico (como las legales), 
       // aplicamos el de la empresa para que Google no busque "products" donde no hay.
@@ -185,21 +198,25 @@ export class SeoService {
   /**
    * Agrega datos estructurados JSON-LD para rich snippets.
    */
-  addStructuredData(schema: object) {
+  addStructuredData(key: string, schema: Record<string, unknown>) {
     if (!schema) {
       throw new Error('Schema object is required');
     }
 
-    // Remover schema existente si hay
-    const existingScript = this.document.querySelector('script[type="application/ld+json"]');
-    if (existingScript) {
-      existingScript.remove();
-    }
+    this.schemas.set(key, { '@context': 'https://schema.org', ...schema });
+    this.renderSchemas();
+  }
 
-    // Agregar nuevo schema
+  private renderSchemas() {
+    const existingScripts = this.document.querySelectorAll('script[type="application/ld+json"]');
+    existingScripts.forEach(script => script.remove());
+
+    const schemasArray = Array.from(this.schemas.values());
+    if (schemasArray.length === 0) return;
+
     const script = this.document.createElement('script');
     script.type = 'application/ld+json';
-    script.textContent = JSON.stringify(schema);
+    script.textContent = JSON.stringify(schemasArray.length === 1 ? schemasArray[0] : schemasArray);
     this.document.head.appendChild(script);
   }
 
@@ -207,7 +224,26 @@ export class SeoService {
    * Aplica el Schema por defecto de la empresa para mejorar posicionamiento local.
    */
   setCompanySchema() {
-    this.addStructuredData(this.companySchema);
+    this.addStructuredData('company', this.companySchema);
+  }
+
+  /**
+   * Genera e inyecta el esquema JSON-LD para preguntas frecuentes (FAQ).
+   * @param faqItems Lista de preguntas y respuestas.
+   */
+  setFaqSchema(faqItems: { question: string, answer: string }[]) {
+    const faqSchema = {
+      '@type': 'FAQPage',
+      'mainEntity': faqItems.map(item => ({
+        '@type': 'Question',
+        'name': item.question,
+        'acceptedAnswer': {
+          '@type': 'Answer',
+          'text': item.answer
+        }
+      }))
+    };
+    this.addStructuredData('faq', faqSchema);
   }
 
   /**
@@ -243,6 +279,6 @@ export class SeoService {
       }
     };
 
-    this.addStructuredData(dynamicSchema);
+    this.addStructuredData('products', dynamicSchema);
   }
 }
