@@ -15,23 +15,24 @@ export class SeoService {
   // Signal para rastrear el estado actual del SEO si fuera necesario
   currentSeo = signal<SeoConfig | null>(null);
 
-  // Schema por defecto para Comercializadora Neymar
+  private readonly siteUrl = 'https://comercializadora-neymar.com';
+
   private readonly companySchema = {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
     name: 'Comercializadora NEYMAR',
     description:
       'Del Magdalena a tu mesa. 🐟 Lo mejor del pescado de Magangué con el sello de Comercializadora NEYMAR. ¡Fresco, sostenible y tradicional!',
-    url: 'https://comercializadora-neymar.com',
-    logo: 'https://comercializadora-neymar.com/public/logo-raw.webp',
-    image: 'https://comercializadora-neymar.com/public/logo-raw.webp',
+    url: this.siteUrl,
+    logo: `${this.siteUrl}/logo-raw.png`,
+    image: `${this.siteUrl}/logo-raw.png`,
     email: 'contacto@comercializadora-neymar.com',
     telephone: '+57 314 8058632',
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'AVENIDA LA CANDELARIA VIA A YATI Cra. 3 #20-29',
       addressLocality: 'Magangué',
-      addressRegion: 'Bolívar', // Nota: Magangué está en Bolívar, no Magdalena
+      addressRegion: 'Bolívar',
       addressCountry: 'Colombia',
     },
     contactPoint: {
@@ -61,29 +62,14 @@ export class SeoService {
       },
     ],
     priceRange: '$',
-    hasOfferCatalog: {
-      '@type': 'OfferCatalog',
-      name: 'Productos de Pescado Fresco',
-      itemListElement: [
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Product',
-            name: 'Pescado del Río Magdalena',
-          },
-        },
-      ],
-    },
-    paymentAccepted: 'Cash, Credit Card',
-    currenciesAccepted: 'COP',
     geo: {
       '@type': 'GeoCoordinates',
-      latitude: '9.2421', // Coordenadas aproximadas de la zona de Yati/Magangué
-      longitude: '-74.7547'
+      latitude: '9.2421',
+      longitude: '-74.7547',
     },
     areaServed: {
       '@type': 'State',
-      name: 'Bolívar, Colombia'
+      name: 'Bolívar, Colombia',
     },
   };
 
@@ -103,6 +89,7 @@ export class SeoService {
     }
 
     this.currentSeo.set(config);
+    this.clearProductSchemas();
     const { title, description, image, keywords, canonical, robots, schema, lang, datePublished, dateModified } = config;
 
     // Título de la página
@@ -247,38 +234,58 @@ export class SeoService {
   }
 
   /**
-   * Genera e inyecta el esquema JSON-LD para el catálogo de productos.
-   * Combina el esquema base de la empresa con una lista dinámica de ofertas de productos.
-   * @param products Lista de productos a incluir en el catálogo.
+   * Emite cada producto como un nodo schema.org/Product top-level con `offers` válido.
+   * Cumple con los requisitos de Google para rich snippets de productos.
    */
   setProductsSchema(products: Product[]) {
-    const productSchemas = products.map(p => ({
-      '@type': 'Offer',
-      'itemOffered': {
+    this.clearProductSchemas();
+
+    const priceValidUntil = new Date();
+    priceValidUntil.setFullYear(priceValidUntil.getFullYear() + 1);
+    const priceValidUntilIso = priceValidUntil.toISOString().split('T')[0];
+
+    products.forEach((p) => {
+      const sku = this.slugify(p.name);
+      const productSchema: Record<string, unknown> = {
         '@type': 'Product',
-        'name': p.name,
-        'description': p.description,
-        'image': p.image || 'https://comercializadora-neymar.com/public/product-default.webp',
-        'offers': {
+        name: p.name,
+        description: p.description,
+        image: `${this.siteUrl}${p.image || '/product-default.webp'}`,
+        sku,
+        category: 'Pescado fresco',
+        brand: { '@type': 'Brand', name: 'Comercializadora NEYMAR' },
+        offers: {
           '@type': 'Offer',
-          'price': p.price,
-          'priceCurrency': 'COP',
-          'availability': p.availability === 'En Stock'
-            ? 'https://schema.org/InStock'
-            : 'https://schema.org/OutOfStock'
-        }
-      }
-    }));
+          price: p.price,
+          priceCurrency: 'COP',
+          availability:
+            p.availability === 'En Stock'
+              ? 'https://schema.org/InStock'
+              : 'https://schema.org/OutOfStock',
+          url: `${this.siteUrl}/#productos`,
+          priceValidUntil: priceValidUntilIso,
+          seller: { '@type': 'LocalBusiness', name: 'Comercializadora NEYMAR' },
+        },
+      };
+      this.addStructuredData(`product-${sku}`, productSchema);
+    });
+  }
 
-    const dynamicSchema = {
-      ...this.companySchema,
-      'hasOfferCatalog': {
-        '@type': 'OfferCatalog',
-        'name': 'Catálogo de Pescado Fresco',
-        'itemListElement': productSchemas
+  private clearProductSchemas(): void {
+    for (const key of Array.from(this.schemas.keys())) {
+      if (key.startsWith('product-')) {
+        this.schemas.delete(key);
       }
-    };
+    }
+  }
 
-    this.addStructuredData('products', dynamicSchema);
+  private slugify(value: string): string {
+    return value
+      .normalize('NFD')
+      .replace(/\p{Diacritic}/gu, '')
+      .toLowerCase()
+      .trim()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '');
   }
 }
