@@ -10,7 +10,7 @@ export const APP_SHARED_INFO = {
     slogan: 'Del río a su mesa, frescura que se nota.',
   },
   razonSocial: 'Comercializadora NEY MAR',
-  nit: ' 900.123.456-7',
+  nit: '1.053.000.737-3',
   social: {
     facebook: 'https://www.facebook.com/comercializadoraneymar/',
     instagram: 'https://www.instagram.com/comercializadora_neymar/',

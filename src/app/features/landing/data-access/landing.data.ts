@@ -39,7 +39,6 @@ export const LANDING_PAGES_DATA = {
             'Compramos directo a pescadores artesanales de Magangué. Sin intermediarios, con precios justos y respetando los ciclos del río Magdalena.',
         imageUrl: '/image-about.webp',
         imageAlt: 'Local principal de Comercializadora Neymar dentro de Fundepesca durante un dia te trabajo.',
-        linkText: 'link text →',
         commitments: [
             {
                 icon: 'verified' as const,
@@ -193,7 +192,7 @@ export const LANDING_PAGES_DATA = {
     faq: {
         title: 'Preguntas Frecuentes',
         subtitle: 'FAQ',
-        description: '**¿Tienes preguntas?** Aquí en esta sección te ayudamos a resolverlas.',
+        description: '¿Tienes preguntas? Aquí en esta sección te ayudamos a resolverlas.',
         items: [
             {
                 question:

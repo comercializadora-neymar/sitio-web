@@ -35,12 +35,6 @@ import { SvgIconComponent } from "../../../../shared/icons/svg-icon.component";
             <p class="text-marron-claro text-base sm:text-lg leading-relaxed mb-6">
               {{ aboutData().description }}
             </p>
-           <!-- <a
-              href="#pescadores"
-              class="inline-block text-naranja font-sans font-semibold text-sm hover:text-naranja-oscuro transition-colors border-b-2 border-naranja pb-1"
-            >
-              {{ aboutData().linkText }}
-            </a> -->
             <div class="flex flex-col gap-6 mt-6">
               @for (commitment of aboutData().commitments; track commitment.title; let i = $index) {
                 <div class="flex items-center gap-4" appFadeInUp [delay]="100 + i * 100">

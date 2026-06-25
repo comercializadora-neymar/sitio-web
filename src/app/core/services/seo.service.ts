@@ -45,7 +45,7 @@ export class SeoService {
       {
         '@type': 'OpeningHoursSpecification',
         dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-        opens: '06:30',
+        opens: '07:00',
         closes: '17:00',
       },
       {
@@ -64,8 +64,8 @@ export class SeoService {
     priceRange: '$',
     geo: {
       '@type': 'GeoCoordinates',
-      latitude: '9.2421',
-      longitude: '-74.7547',
+      latitude: '9.238660550148538',
+      longitude: '-74.74254698096729',
     },
     areaServed: {
       '@type': 'State',
