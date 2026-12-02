@@ -18,7 +18,7 @@ import { SvgIconComponent } from '../../../../shared/icons/svg-icon.component';
   imports: [RouterLink, SvgIconComponent, CommonModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="w-full bg-crema min-h-screen py-12 sm:py-16 px-6 sm:px-8 lg:px-12">
+    <div class="w-full bg-crema min-h-screen pt-28 pb-12 sm:pt-32 sm:pb-16 px-6 sm:px-8 lg:px-12">
       <div class="max-w-4xl mx-auto">
         <!-- Breadcrumb -->
         <nav class="flex flex-wrap items-center gap-2 text-sm text-marron-claro mb-10" aria-label="Breadcrumb">

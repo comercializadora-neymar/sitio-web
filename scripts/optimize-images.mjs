@@ -1,6 +1,6 @@
 // Genera las imágenes responsivas del rediseño (AVIF + WebP por ancho).
 // Uso manual (no corre en el build): pnpm images
-// Fuentes: design/img/. Salida: public/productos/ y public/redes/.
+// Fuentes: design/img/. Salida: public/productos/, public/redes/ y public/marca/.
 import { mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -10,6 +10,11 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.join(ROOT, 'design', 'img');
 const OUT_PRODUCTOS = path.join(ROOT, 'public', 'productos');
 const OUT_REDES = path.join(ROOT, 'public', 'redes');
+const OUT_MARCA = path.join(ROOT, 'public', 'marca');
+
+// Logo de la marca (navegación y banda de marca). Se exporta con más calidad.
+const LOGO = 'logo-marca.png';
+const ANCHOS_LOGO = [96, 192, 324];
 
 // Recortes transparentes de producto: hero, swatches, cards y cierre.
 const PRODUCTOS = {
@@ -45,6 +50,15 @@ async function guardar(base, destino, ancho, { avif, webp }) {
 async function main() {
   await mkdir(OUT_PRODUCTOS, { recursive: true });
   await mkdir(OUT_REDES, { recursive: true });
+  await mkdir(OUT_MARCA, { recursive: true });
+
+  const logo = await sharp(path.join(SRC, LOGO)).ensureAlpha().trim({ threshold: 8 }).png().toBuffer();
+  await Promise.all(
+    ANCHOS_LOGO.map((ancho) =>
+      guardar(sharp(logo), path.join(OUT_MARCA, `logo-${ancho}`), ancho, { avif: 70, webp: 90 }),
+    ),
+  );
+  console.log(`logo → ${ANCHOS_LOGO.join(', ')}`);
 
   for (const [nombre, archivo] of Object.entries(PRODUCTOS)) {
     // trim() quita el margen transparente para que todos los peces ocupen su caja.

@@ -16,6 +16,8 @@
   --color-whatsapp: #25D366;
   --color-white: #ffffff;
   --color-dorado: #C9952B;
+  /* Naranja aclarado para títulos pequeños sobre marino (contraste AA 5.1:1). */
+  --color-naranja-claro: #FF9A4D;
 
   /* Rediseño v2: colores vivos por producto (hero, cards, secciones) */
   --color-v-azul: #2F45E8;
@@ -40,6 +42,8 @@
 
   html {
     scroll-behavior: smooth;
+    /* Deja espacio para la navegación flotante al saltar a una sección. */
+    scroll-padding-top: 6rem;
     overflow-x: hidden;
   }
 

@@ -2,6 +2,8 @@ export const APP_SHARED_INFO = {
   brand: {
     icono: {
       url: '/logo-comercializadora-neymar.svg',
+      /** Versión optimizada (WebP por ancho) generada con `pnpm images`. */
+      responsiveBase: '/marca/logo',
       ariaLabel: 'Logo de Comercializadora Neymar',
     },
     subName: 'COMERCIALIZADORA',
@@ -27,33 +29,42 @@ export const APP_SHARED_INFO = {
     phoneStringSecondary: '(+57) 300 357 1923',
     phoneSecondary: '+573003571923',
     email: 'contacto@comercializadora-neymar.com',
-    location: 'Avenida la Candelaria, Cra. 3 #20-29, Magangué, via a yati.',
+    location: 'Avenida la Candelaria, Cra. 3 #20-29, vía a Yatí, Magangué, Bolívar',
+    /** Texto del botón principal de pedido por WhatsApp. */
+    whatsappCta: 'Pide por WhatsApp',
+    /** Hora límite para pedidos del día, visible en la navegación. */
+    orderCutoff: 'Pedidos hoy hasta las 5:00 p. m.',
   },
-  schedules: ['Lunes – Sábado: 7am – 5pm', 'Domingo: 9am – 12pm'],
+  schedules: ['Lunes a sábado: 7:00 a. m. – 5:00 p. m.', 'Domingo: 9:00 a. m. – 12:00 m.'],
+  homeItem: {
+    title: 'Inicio',
+    ariaLabel: 'Ir a sección Inicio',
+    href: '#inicio',
+  },
   navItems: [
     {
-      title: 'Inicio',
-      ariaLabel: 'Ir a sección Inicio',
-      href: '#inicio',
-    },
-    {
-      title: 'Nosotros',
-      ariaLabel: 'Ir a sección Nosotros',
-      href: '#nosotros',
-    },
-    {
-      title: 'Productos',
-      ariaLabel: 'Ir a sección Productos',
+      title: 'Catálogo',
+      ariaLabel: 'Ir a sección Catálogo',
       href: '#productos',
     },
     {
-      title: 'Servicios',
-      ariaLabel: 'Ir a sección Servicios',
-      href: '#servicios',
+      title: 'Para qué',
+      ariaLabel: 'Ir a sección Para qué lo necesitas',
+      href: '#para-que',
     },
     {
-      title: 'Ubicación',
-      ariaLabel: 'Ir a sección Ubicación',
+      title: 'Cómo pedir',
+      ariaLabel: 'Ir a sección Cómo pedir',
+      href: '#como-pedir',
+    },
+    {
+      title: 'Envíos',
+      ariaLabel: 'Ir a sección Envíos',
+      href: '#envios',
+    },
+    {
+      title: 'Visítanos',
+      ariaLabel: 'Ir a sección Visítanos',
       href: '#ubicacion',
     },
   ],

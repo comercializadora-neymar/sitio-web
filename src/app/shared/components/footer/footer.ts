@@ -1,115 +1,127 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { RouterLink } from '@angular/router';
 import { SvgIconComponent } from '../../icons/svg-icon.component';
-import { Brand } from '../brand/brand';
 import { APP_SHARED_INFO } from '../../../core/config/app-info';
 import { NavigationService } from '../../../core/services/navigation.service';
-import { RouterLink } from '@angular/router';
+import { WhatsappService } from '../../../core/services/whatsapp.service';
 
 @Component({
   selector: 'app-footer',
-  standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule, SvgIconComponent, Brand, RouterLink],
+  imports: [SvgIconComponent, RouterLink],
   template: `
-    <footer class="bg-marino-medio text-crema pt-12 sm:pt-16 px-6 sm:px-8 lg:px-12 pb-8">
-      <div class="max-w-6xl mx-auto mb-8">
-        <!-- 4 Columnas -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-x-4 gap-8">
-          <!-- Columna 1: Marca -->
-          <div class="col-span-1 sm:col-span-2">
-            <app-brand [isSmall]="false"></app-brand>
-            <div class="flex items-center gap-3 mt-4">
-              <a
-                [href]="appInfo.social.instagram"
-                target="_blank"
-                rel="noopener"
-                aria-label="Instagram"
-                class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-naranja-oscuro hover:bg-naranja transition-colors"
-              >
-                <app-svg-icon icon="instagram" viewBox="simpleIcons" size="18px" color="white"></app-svg-icon>
-              </a>
-              <a
-                [href]="appInfo.social.facebook"
-                target="_blank"
-                rel="noopener"
-                aria-label="Facebook"
-                class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-marino hover:bg-marino-oscuro transition-colors"
-              >
-                <app-svg-icon icon="facebook" viewBox="simpleIcons" size="20px" color="white"></app-svg-icon>
-              </a>
-              <a
-                [href]="'https://wa.me/' + appInfo.contact.phonePrimary"
-                target="_blank"
-                rel="noopener"
-                aria-label="WhatsApp"
-                class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-whatsapp hover:opacity-90 transition-opacity"
-              >
-                <app-svg-icon icon="whatsapp" viewBox="simpleIcons" size="18px" color="white"></app-svg-icon>
-              </a>
-            </div>
+    <footer class="bg-marino px-6 pt-16 pb-10 font-archivo text-white sm:px-10 lg:px-18 lg:pt-20">
+      <div class="mx-auto max-w-6xl">
+        <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-[18.75rem_1fr_16.25rem_15rem] lg:gap-14">
+          <!-- Síguenos -->
+          <div>
+            <h2 class="mb-4.5 text-xs font-extrabold tracking-[0.17em] text-naranja-claro uppercase">
+              Síguenos
+            </h2>
+            <ul class="flex items-center gap-3">
+              <li>
+                <a
+                  [href]="appInfo.social.instagram"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex size-11 items-center justify-center rounded-full bg-[#C2862F] transition-transform hover:-translate-y-0.5 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none"
+                >
+                  <app-svg-icon icon="instagram" viewBox="simpleIcons" size="20px" color="white" aria-hidden="true" />
+                  <span class="sr-only">Instagram (se abre en una pestaña nueva)</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  [href]="appInfo.social.facebook"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex size-11 items-center justify-center rounded-full bg-marino-oscuro transition-transform hover:-translate-y-0.5 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none"
+                >
+                  <app-svg-icon icon="facebook" viewBox="simpleIcons" size="20px" color="white" aria-hidden="true" />
+                  <span class="sr-only">Facebook (se abre en una pestaña nueva)</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  [href]="whatsappLink"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex size-11 items-center justify-center rounded-full bg-whatsapp transition-transform hover:-translate-y-0.5 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none"
+                >
+                  <app-svg-icon icon="whatsapp" viewBox="simpleIcons" size="20px" color="white" aria-hidden="true" />
+                  <span class="sr-only">WhatsApp (se abre en una pestaña nueva)</span>
+                </a>
+              </li>
+            </ul>
           </div>
 
-          <!-- Columna 2: Enlaces -->
-          <div>
-            <h3 class="text-naranja text-xs font-sans font-bold uppercase tracking-widest mb-4">Enlaces</h3>
-            <ul class="flex flex-col gap-2 text-sm">
-              @for (item of appInfo.navItems; track item.href) {
+          <!-- Enlaces -->
+          <nav aria-label="Enlaces del pie de página">
+            <h2 class="mb-3 text-xs font-extrabold tracking-[0.17em] text-naranja-claro uppercase">Enlaces</h2>
+            <ul class="flex flex-col gap-1 text-[0.9375rem] leading-snug">
+              @for (item of footerLinks; track item.href) {
                 <li>
                   <a
                     [href]="item.href"
                     (click)="scrollToSection($event, item.href)"
-                    class="text-crema/80 hover:text-crema transition-colors"
+                    class="inline-block py-1 text-white/90 transition-colors hover:text-white hover:underline focus-visible:underline focus-visible:outline-none"
                   >
                     {{ item.title }}
                   </a>
                 </li>
               }
             </ul>
+          </nav>
+
+          <!-- Contacto -->
+          <div>
+            <h2 class="mb-3 text-xs font-extrabold tracking-[0.17em] text-naranja-claro uppercase">Contacto</h2>
+            <ul class="flex flex-col gap-1 text-[0.9375rem] leading-snug text-white/90">
+              <li>
+                <a [href]="'tel:' + appInfo.contact.phonePrimary" class="inline-block py-1 hover:text-white hover:underline">
+                  {{ appInfo.contact.phoneStringPrimary }}
+                </a>
+              </li>
+              <li>
+                <a [href]="'tel:' + appInfo.contact.phoneSecondary" class="inline-block py-1 hover:text-white hover:underline">
+                  {{ appInfo.contact.phoneStringSecondary }}
+                </a>
+              </li>
+              <li>
+                <a [href]="'mailto:' + appInfo.contact.email" class="inline-block py-1 break-all hover:text-white hover:underline">
+                  {{ appInfo.contact.email }}
+                </a>
+              </li>
+              <li class="py-1">{{ appInfo.contact.location }}</li>
+            </ul>
           </div>
 
-          <!-- Columna 3: Contacto -->
+          <!-- Horarios -->
           <div>
-            <h3 class="text-naranja text-xs font-sans font-bold uppercase tracking-widest mb-4">Contacto</h3>
-            <div class="space-y-3 text-sm text-crema/80">
-              <a [href]="'tel:' + appInfo.contact.phonePrimary" class="block hover:text-crema transition-colors">
-                {{ appInfo.contact.phoneStringPrimary }}
-              </a>
-              <a [href]="'tel:' + appInfo.contact.phoneSecondary" class="block hover:text-crema transition-colors">
-                {{ appInfo.contact.phoneStringSecondary }}
-              </a>
-              <a [href]="'mailto:' + appInfo.contact.email" class="block hover:text-crema transition-colors">
-                {{ appInfo.contact.email }}
-              </a>
-              <p class="text-xs">
-                {{ appInfo.contact.location }}
-              </p>
-            </div>
-          </div>
-
-          <!-- Columna 4: Horarios -->
-          <div>
-            <h3 class="text-naranja text-xs font-sans font-bold uppercase tracking-widest mb-4">Horarios</h3>
-            <div class="space-y-2 text-sm text-crema/80">
+            <h2 class="mb-3 text-xs font-extrabold tracking-[0.17em] text-naranja-claro uppercase">Horarios</h2>
+            <ul class="flex flex-col gap-1 text-[0.9375rem] leading-snug text-white/90">
               @for (schedule of appInfo.schedules; track schedule) {
-                <p>{{ schedule }}</p>
+                <li class="py-1">{{ schedule }}</li>
               }
-            </div>
+            </ul>
           </div>
         </div>
 
-        <!-- Separador -->
-        <div class="border-t border-crema/20 my-8"></div>
-
-        <!-- Banda Legal -->
-        <div class="flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center text-xs text-crema/70">
+        <!-- Banda legal -->
+        <div
+          class="mt-12 flex flex-col gap-4 border-t border-white/20 pt-5.5 text-[0.8125rem] text-white/75 lg:flex-row lg:items-center lg:justify-between"
+        >
           <p>
             © {{ currentYear }} {{ appInfo.razonSocial }} — NIT {{ appInfo.nit }}. Todos los derechos reservados.
           </p>
-          <ul class="flex flex-wrap gap-4 sm:gap-6">
+          <ul class="flex flex-wrap gap-x-6 gap-y-2">
             @for (item of appInfo.legalItems; track item.href) {
               <li>
-                <a [routerLink]="'/info/' + item.href" class="hover:text-crema transition-colors">
+                <a
+                  [routerLink]="'/info/' + item.href"
+                  [attr.aria-label]="item.ariaLabel"
+                  class="text-white/80 transition-colors hover:text-white hover:underline"
+                >
                   {{ item.title }}
                 </a>
               </li>
@@ -122,7 +134,11 @@ import { RouterLink } from '@angular/router';
 })
 export class Footer {
   private readonly navigationService = inject(NavigationService);
+  private readonly whatsappService = inject(WhatsappService);
+
   readonly appInfo = APP_SHARED_INFO;
+  readonly footerLinks = [APP_SHARED_INFO.homeItem, ...APP_SHARED_INFO.navItems];
+  readonly whatsappLink = this.whatsappService.getLink();
   readonly currentYear = new Date().getFullYear();
 
   scrollToSection(event: Event, href: string) {

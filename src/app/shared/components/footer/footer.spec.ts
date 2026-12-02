@@ -47,4 +47,15 @@ describe('Footer', () => {
     expect(spy).toHaveBeenCalledWith(href);
     expect(mockEvent.defaultPrevented).toBe(true);
   });
+  it('should not render the brand (it lives in the brand band above)', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelector('app-brand')).toBeNull();
+  });
+
+  it('should list Inicio plus the navigation sections', () => {
+    const links = Array.from(
+      (fixture.nativeElement as HTMLElement).querySelectorAll('nav[aria-label] a'),
+    ).map((a) => a.textContent?.trim());
+    expect(links).toEqual(['Inicio', 'Catálogo', 'Para qué', 'Cómo pedir', 'Envíos', 'Visítanos']);
+  });
 });

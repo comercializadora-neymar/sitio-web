@@ -34,4 +34,28 @@ describe('Navbar', () => {
     expect(spy).toHaveBeenCalledWith(href);
     expect(mockEvent.defaultPrevented).toBe(true);
   });
+  it('should toggle the mobile menu and expose its state', async () => {
+    const button = (fixture.nativeElement as HTMLElement).querySelector(
+      'button[aria-controls="menu-movil"]',
+    ) as HTMLButtonElement;
+    expect(button.getAttribute('aria-expanded')).toBe('false');
+    button.click();
+    await fixture.whenStable();
+    expect(button.getAttribute('aria-expanded')).toBe('true');
+    expect(button.getAttribute('aria-label')).toBe('Cerrar menú');
+  });
+
+  it('should close the menu with Escape', async () => {
+    component.toggleMenu();
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    await fixture.whenStable();
+    expect(component.isOpen()).toBe(false);
+  });
+
+  it('should show the order cutoff and the WhatsApp call to action', async () => {
+    await fixture.whenStable();
+    const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
+    expect(text).toContain('Pedidos hoy hasta las 5:00 p. m.');
+    expect(text).toContain('Pide por WhatsApp');
+  });
 });

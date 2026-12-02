@@ -67,4 +67,14 @@ describe('NavigationService', () => {
         // but in this test we are mainly verifying the home navigation logic
         vi.useRealTimers();
     });
+
+    it('should scroll to the top for #inicio when already on home', () => {
+        const scrollTo = vi.fn();
+        vi.spyOn(document, 'defaultView', 'get').mockReturnValue({ scrollTo } as unknown as Window & typeof globalThis);
+
+        service.scrollToSection('#inicio');
+
+        expect(scrollTo).toHaveBeenCalledWith({ top: 0, behavior: 'smooth' });
+        expect(router.navigate).not.toHaveBeenCalled();
+    });
 });

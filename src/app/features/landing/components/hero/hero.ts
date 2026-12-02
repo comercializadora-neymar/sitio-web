@@ -10,7 +10,7 @@ import { LandingFacade } from '../../data-access/landing.facade';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [NgOptimizedImage, FadeInUpDirective],
   template: `
-    <section class="bg-marino py-16 sm:py-24 lg:py-32 px-6 sm:px-8 lg:px-12 relative overflow-hidden md:min-h-[75vh]">
+    <section class="bg-marino pt-32 pb-16 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-32 px-6 sm:px-8 lg:px-12 relative overflow-hidden md:min-h-[75vh]">
       <div class="max-w-6xl mx-auto">
         <div class="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
           <!-- Contenido -->

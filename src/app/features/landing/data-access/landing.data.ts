@@ -6,8 +6,6 @@ import { environment } from '../../../../environments/environment';
 
 export const LANDING_PAGES_DATA = {
     hero: {
-        orderCutoff: 'Pedidos hoy hasta las 5:00 p. m.',
-        ctaText: 'Pide por WhatsApp',
         originCopy: {
             rio: {
                 eyebrow: 'Pescado de río · Magangué, Bolívar',

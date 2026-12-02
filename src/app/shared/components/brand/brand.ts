@@ -1,67 +1,73 @@
-import { Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { NgOptimizedImage } from '@angular/common';
 import { APP_SHARED_INFO } from '../../../core/config/app-info';
 
+/**
+ * Marca de la comercializadora: logo + "COMERCIALIZADORA" sobre "Neymar".
+ * - Pequeña (`isSmall`): navegación.
+ * - Grande: banda de marca, con "PESCA & DISTRIBUCIÓN" en dorado.
+ */
 @Component({
   selector: 'app-brand',
-  standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [NgOptimizedImage],
   template: `
-    <div
-      class="flex items-center gap-2 transition-all"
-      [class]="isSmall() ? 'flex-row' : 'flex-col items-center'"
-    >
+    @if (isSmall()) {
       <div class="flex items-center gap-1.5">
         <img
-          [ngSrc]="appInfo.brand.icono.url"
-          [alt]="appInfo.brand.icono.ariaLabel"
-          [width]="isSmall() ? 46 : 162"
-          [height]="isSmall() ? 36 : 100"
-          class="object-contain h-auto"
-          [class]="isSmall() ? 'w-16' : 'w-28 sm:w-32'"
+          [ngSrc]="appInfo.brand.icono.responsiveBase"
+          ngSrcset="96w, 192w"
+          sizes="46px"
+          [loaderParams]="{ fallbackWidth: 96 }"
+          alt=""
+          width="46"
+          height="36"
+          loading="eager"
+          class="h-9 w-[2.875rem] object-contain"
         />
-
-        <div class="flex flex-col justify-center">
+        <span class="flex flex-col items-center font-archivo text-marino">
+          <span class="text-[0.5625rem] leading-none font-extrabold tracking-[0.08em] uppercase">
+            {{ appInfo.brand.subName }}
+          </span>
+          <span class="text-[1.625rem] leading-none font-black tracking-[-0.04em]">
+            {{ appInfo.brand.name }}
+          </span>
+        </span>
+      </div>
+    } @else {
+      <div class="flex flex-col items-center gap-3.5 sm:flex-row">
+        <img
+          [ngSrc]="appInfo.brand.icono.responsiveBase"
+          ngSrcset="192w, 324w"
+          sizes="(min-width: 640px) 162px, 120px"
+          [loaderParams]="{ fallbackWidth: 324 }"
+          alt=""
+          width="162"
+          height="126"
+          class="h-auto w-30 object-contain sm:w-40.5"
+        />
+        <span class="flex flex-col items-center font-archivo text-marino">
           <span
-            class="font-display font-bold tracking-wider uppercase leading-none"
-            [class]="isSmall() ? 'text-[0.6rem] ml-0.5 text-marino' : 'text-[0.95rem] sm:text-[1rem] ml-2'"
+            class="text-[0.8125rem] leading-none font-extrabold tracking-[0.15em] uppercase sm:text-[1.0625rem]"
           >
             {{ appInfo.brand.subName }}
           </span>
-
           <span
-            class="font-display font-bold leading-tight"
-            [class]="
-              isSmall() ? 'text-[1.8rem]' : 'text-[3rem] sm:text-[3.2rem] mb-2'
-            "
+            class="mt-0.5 text-5xl leading-none font-black tracking-[-0.02em] sm:text-[4rem]"
           >
             {{ appInfo.brand.name }}
           </span>
-
-          @if (!isSmall()) {
-            <span
-              class="font-display font-semibold text-[0.7rem] sm:text-[0.75rem] text-naranja uppercase tracking-[2px] ml-2"
-            >
-              {{ appInfo.brand.description }}
-            </span>
-          }
-        </div>
+          <span
+            class="mt-3 text-center text-xs font-bold tracking-[0.17em] text-dorado uppercase"
+          >
+            {{ appInfo.brand.description }}
+          </span>
+        </span>
       </div>
-
-      @if (!isSmall()) {
-        <div class="w-full text-center mt-3">
-          <hr
-            class="border-0 h-0.5 bg-linear-to-r from-transparent via-white to-transparent mb-2"
-          />
-          <div class="font-body italic text-crema/80 text-[0.75rem] sm:text-[0.8rem]">
-            {{ appInfo.brand.slogan }}
-          </div>
-        </div>
-      }
-    </div>
+    }
   `,
 })
 export class Brand {
   readonly appInfo = APP_SHARED_INFO;
-  isSmall = input(false);
+  readonly isSmall = input(false);
 }
