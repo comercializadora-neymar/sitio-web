@@ -57,3 +57,4 @@ src/environments/environment.development.ts
 .SEO_FIX_PHASE1_REPORT.md
 skills-lock.json
 .agents/
+design/

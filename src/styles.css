@@ -15,10 +15,22 @@
   --color-marron-suave: #8A7856;
   --color-whatsapp: #25D366;
   --color-white: #ffffff;
+  --color-dorado: #C9952B;
+
+  /* Rediseño v2: colores vivos por producto (hero, cards, secciones) */
+  --color-v-azul: #2F45E8;
+  --color-v-amarillo: #F7D74A;
+  --color-v-naranja: #EF5A2B;
+  --color-v-rosa: #F29BCB;
+  --color-v-celeste: #7FD3F0;
+  --color-v-crema: #F4EFE6;
+  --color-v-tinta: #141414;
 
   /* Tipografía */
   --font-serif: 'Playfair Display', Georgia, serif;
   --font-sans: 'Inter', system-ui, sans-serif;
+  /* Rediseño v2: Archivo para titulares, marca y cuerpo */
+  --font-archivo: 'Archivo', system-ui, sans-serif;
 }
 
 @layer base {
@@ -34,6 +46,12 @@
   body {
     font-family: var(--font-body);
     color: var(--color-text-light);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
