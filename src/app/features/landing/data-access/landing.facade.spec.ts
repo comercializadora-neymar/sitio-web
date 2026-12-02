@@ -92,9 +92,10 @@ describe('LandingFacade', () => {
             }
         });
 
-        it('should not include the removed "+50 aliados" stat', () => {
-            const values = LANDING_PAGES_DATA.trustBar.items.map((item) => item.value);
-            expect(values).not.toContain('+50 aliados');
+        it('should list the ribbon cities, starting with Magangué', () => {
+            const cities = facade.trustBar().cities;
+            expect(cities[0]).toBe('Magangué');
+            expect(cities).toContain('Todo el país');
         });
     });
 

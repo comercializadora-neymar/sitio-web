@@ -28,6 +28,7 @@ const BLOCK_LABEL: Record<WhatsappButtonSize, string> = {
       [href]="href()"
       target="_blank"
       rel="noopener noreferrer"
+      [attr.aria-label]="ariaLabel() || null"
       class="group inline-flex items-center font-archivo font-bold text-white transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-v-tinta motion-reduce:transition-none motion-reduce:hover:translate-y-0"
       [class]="linkClasses()"
     >
@@ -48,6 +49,8 @@ const BLOCK_LABEL: Record<WhatsappButtonSize, string> = {
 export class WhatsappButton {
   readonly href = input.required<string>();
   readonly label = input<string>(APP_SHARED_INFO.contact.whatsappCta);
+  /** Nombre accesible completo cuando la etiqueta visible es corta, p. ej. 'Pedir' en cada tarjeta. */
+  readonly ariaLabel = input<string>('');
   readonly variant = input<WhatsappButtonVariant>('block');
   readonly size = input<WhatsappButtonSize>('md');
 

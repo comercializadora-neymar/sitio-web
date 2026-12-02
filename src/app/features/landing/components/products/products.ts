@@ -1,89 +1,80 @@
-import { ChangeDetectionStrategy, Component, inject, effect } from '@angular/core';
-import { CommonModule, NgOptimizedImage } from '@angular/common';
-import { FadeInUpDirective } from '../../../../shared/directives/fade-in-up.directive';
-import { WhatsappService } from '../../../../core/services/whatsapp.service';
-import { FallbackImageDirective } from '../../../../shared/directives/fallback-image.directive';
+import { ChangeDetectionStrategy, Component, effect, inject } from '@angular/core';
 import { LandingFacade } from '../../data-access/landing.facade';
 import { SeoService } from '../../../../core/services/seo.service';
-// New design 3-column grid for products
+import { FadeInUpDirective } from '../../../../shared/directives/fade-in-up.directive';
+import { SvgIconComponent } from '../../../../shared/icons/svg-icon.component';
+import { ProductCard } from './product-card';
+import { BulkCard } from './bulk-card';
 
+/**
+ * Catálogo del rediseño: título, aviso de temporada y 6 tarjetas (5 productos + surtido por
+ * mayor) en una grilla cuyas tarjetas usan `subgrid`, así nombre, tallas y botón quedan a la
+ * misma altura en toda la fila. Publica el JSON-LD de productos (`price` = talla Grande).
+ */
 @Component({
   selector: 'app-products',
-  standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule, NgOptimizedImage, FadeInUpDirective, FallbackImageDirective],
+  imports: [FadeInUpDirective, SvgIconComponent, ProductCard, BulkCard],
   template: `
-
-    <section class="bg-crema py-16 sm:py-20 px-6 sm:px-8 lg:px-12">
-      <div class="max-w-6xl mx-auto">
-        <!-- Header -->
-        <div class="text-center mb-12">
-          <p appFadeInUp [delay]="100" class="text-marron-suave text-xs sm:text-sm font-sans font-semibold uppercase tracking-widest mb-3">
-            {{ productsData().badge }}
-          </p>
-          <h2 appFadeInUp [delay]="150" class="text-3xl sm:text-4xl font-serif font-bold text-marino">
-            {{ productsData().title }}
+    @let data = productsData();
+    <section
+      class="bg-v-crema px-5 pt-16 pb-13 font-archivo text-v-tinta sm:px-10 sm:pt-22 sm:pb-19 lg:px-18 lg:pt-30 lg:pb-23"
+      aria-labelledby="catalogo-titulo"
+    >
+      <div class="mx-auto flex max-w-324 flex-col gap-6 sm:gap-8 lg:gap-12">
+        <header class="flex flex-col gap-3">
+          <h2
+            id="catalogo-titulo"
+            appFadeInUp
+            class="text-[2.5rem] leading-none font-black tracking-[-0.035em] text-balance sm:text-[3.5rem] lg:text-7xl"
+          >
+            {{ data.title }}
           </h2>
-        </div>
+          <p
+            appFadeInUp
+            [delay]="80"
+            class="max-w-130 text-[0.9375rem] leading-[1.45] text-v-tinta/75 lg:text-[1.0625rem]"
+          >
+            {{ data.description }}
+          </p>
+        </header>
 
-        <!-- Grid de productos -->
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        <aside
+          class="flex items-center gap-3.5 rounded-[14px] bg-v-amarillo px-4 py-3.5 sm:px-5.5 sm:py-4"
+          aria-labelledby="catalogo-aviso"
+        >
+          <span
+            class="flex size-9 shrink-0 items-center justify-center rounded-full bg-v-tinta text-v-amarillo sm:size-11"
+            aria-hidden="true"
+          >
+            <app-svg-icon [icon]="data.seasonNotice.icon" size="22px" />
+          </span>
+          <div class="flex flex-col gap-0.5">
+            <p id="catalogo-aviso" class="text-base font-extrabold sm:text-lg">
+              {{ data.seasonNotice.title }}
+            </p>
+            <p class="text-sm leading-[1.4] text-v-tinta/80 sm:text-[0.9375rem]">
+              {{ data.seasonNotice.text }}
+            </p>
+          </div>
+        </aside>
+
+        <div class="grid gap-x-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-7">
           @for (product of products(); track product.name; let i = $index) {
-            <div
+            <app-product-card
               appFadeInUp
-              [delay]="i * 100"
-              class="bg-crema rounded-lg overflow-hidden border border-beige hover:shadow-lg transition-shadow duration-300"
-            >
-              <!-- Imagen -->
-              <div class="aspect-4/3 bg-marino flex items-center justify-center overflow-hidden">
-                <img
-                  [ngSrc]="product.image || productsData().defaultImage"
-                  [appFallbackImage]="productsData().defaultImage"
-                  [alt]="product.imageAlt || product.name"
-                  width="300"
-                  height="200"
-                  class="w-full h-full object-cover"
-                />
-              </div>
-
-              <!-- Contenido -->
-              <div class="p-6">
-                <h3 class="text-xl font-serif font-bold text-marino mb-2">
-                  {{ product.name }}
-                </h3>
-                <p class="text-marron-claro text-sm mb-4">
-                  {{ product.description }}
-                </p>
-
-                <!-- Precio y Stock -->
-                <div class="flex flex-wrap items-center gap-2 justify-between mb-6">
-                  <div class="text-xl sm:text-2xl font-sans font-bold text-marino">
-                    <span>$ {{ product.price }}</span><span class="text-sm text-marron-suave whitespace-nowrap">/kg</span>
-                  </div>
-                  <span class="bg-green-100 text-green-700 text-xs font-semibold px-3 py-1 rounded whitespace-nowrap">
-                    {{ product.availability }}
-                  </span>
-                </div>
-
-                <!-- CTA -->
-                <a
-                  [href]="whatsappLink(product.name)"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="block w-full text-center bg-whatsapp hover:opacity-90 text-white font-sans font-semibold py-3 rounded transition-opacity duration-300"
-                >
-                  Pedir por WhatsApp
-                </a>
-              </div>
-            </div>
+              [delay]="(i % 3) * 100"
+              [product]="product"
+              [originLabel]="product.origin ? data.originLabels[product.origin] : ''"
+            />
           }
+          <app-bulk-card appFadeInUp [delay]="200" [offer]="data.bulk" [products]="products()" />
         </div>
       </div>
     </section>
   `,
 })
 export class Products {
-  private readonly whatsappService = inject(WhatsappService);
   private readonly landingFacade = inject(LandingFacade);
   private readonly seoService = inject(SeoService);
 
@@ -97,9 +88,5 @@ export class Products {
         this.seoService.setProductsSchema(items);
       }
     });
-  }
-
-  whatsappLink(productName: string): string {
-    return this.whatsappService.getLink(productName);
   }
 }

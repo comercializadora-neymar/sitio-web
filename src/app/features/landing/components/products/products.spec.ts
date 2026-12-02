@@ -1,57 +1,57 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Products } from './products';
-import { WhatsappService } from '../../../../core/services/whatsapp.service';
-import { LandingFacade } from '../../data-access/landing.facade';
-import { signal, computed } from '@angular/core';
-import { LANDING_PAGES_DATA } from '../../data-access/landing.data';
+import { computed, signal } from '@angular/core';
 import { vi } from 'vitest';
+import { Products } from './products';
+import { LandingFacade } from '../../data-access/landing.facade';
+import { LANDING_PAGES_DATA } from '../../data-access/landing.data';
+import { SeoService } from '../../../../core/services/seo.service';
 
 describe('Products', () => {
-  let component: Products;
   let fixture: ComponentFixture<Products>;
+  let element: HTMLElement;
+  const setProductsSchema = vi.fn();
 
   beforeEach(async () => {
-    // Mock IntersectionObserver
-    class MockIntersectionObserver {
+    window.IntersectionObserver = class {
       observe = vi.fn();
       unobserve = vi.fn();
       disconnect = vi.fn();
       takeRecords = vi.fn();
-    }
-    window.IntersectionObserver = MockIntersectionObserver as unknown as typeof IntersectionObserver;
+    } as unknown as typeof IntersectionObserver;
 
     const mockLandingFacade = {
       products: signal(LANDING_PAGES_DATA.products),
-      productItems: computed(() => LANDING_PAGES_DATA.products.items)
+      productItems: computed(() => LANDING_PAGES_DATA.products.items),
     };
 
     await TestBed.configureTestingModule({
       imports: [Products],
       providers: [
-        { provide: LandingFacade, useValue: mockLandingFacade }
-      ]
+        { provide: LandingFacade, useValue: mockLandingFacade },
+        { provide: SeoService, useValue: { setProductsSchema } },
+      ],
     }).compileComponents();
 
     fixture = TestBed.createComponent(Products);
-    component = fixture.componentInstance;
     fixture.detectChanges();
+    element = fixture.nativeElement as HTMLElement;
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  it('should render the catalog title as the section heading', () => {
+    expect(element.querySelector('h2')?.textContent).toContain('Un pescado para cada antojo');
   });
 
-  it('should have products from facade', () => {
-    expect(component.products().length).toBe(LANDING_PAGES_DATA.products.items.length);
+  it('should render one card per product plus the bulk card', () => {
+    const products = LANDING_PAGES_DATA.products.items.length;
+    expect(element.querySelectorAll('app-product-card').length).toBe(products);
+    expect(element.querySelectorAll('app-bulk-card').length).toBe(1);
   });
 
-  it('should call WhatsappService.getLink when calling whatsappLink', () => {
-    const whatsappService = TestBed.inject(WhatsappService);
-    const spy = vi.spyOn(whatsappService, 'getLink');
-    const productName = 'Bagre';
+  it('should show the season notice', () => {
+    expect(element.textContent).toContain(LANDING_PAGES_DATA.products.seasonNotice.title);
+  });
 
-    component.whatsappLink(productName);
-
-    expect(spy).toHaveBeenCalledWith(productName);
+  it('should publish the products JSON-LD', () => {
+    expect(setProductsSchema).toHaveBeenCalledWith(LANDING_PAGES_DATA.products.items);
   });
 });

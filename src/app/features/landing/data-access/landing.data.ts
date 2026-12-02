@@ -23,12 +23,9 @@ export const LANDING_PAGES_DATA = {
         autoplayMs: 5000,
     },
     trustBar: {
+        /** Nombre de la cinta para lectores de pantalla. */
+        label: 'Ciudades a las que llegamos',
         cities: ['Magangué', 'Mompox', 'Cartagena', 'Barranquilla', 'Sincelejo', 'Todo el país'],
-        items: [
-            { value: '+20 años', label: 'TRADICIÓN' },
-            { value: 'Nacional', label: 'COBERTURA' },
-            { value: 'Garantizada', label: 'CADENA DE FRÍO' },
-        ],
     },
     about: {
         badge: '— NUESTRA HISTORIA —',
@@ -59,16 +56,15 @@ export const LANDING_PAGES_DATA = {
         ],
     },
     products: {
-        badge: '— NUESTRO CATÁLOGO —',
         title: 'Un pescado para cada antojo',
         description:
             'Vendemos por kilo. El precio por kilo depende de la talla, es decir, del peso de cada pescado: elige la talla y te mostramos su precio.',
-        defaultImage: '/product-default.webp',
         originLabels: {
             rio: 'Río Magdalena',
             cultivo: 'Cultivo piscícola',
         },
         seasonNotice: {
+            icon: 'swap_vert' as const,
             title: 'Los precios cambian con la temporada',
             text: 'En subienda bajan y en Semana Santa suben. Confirma el precio del día por WhatsApp antes de pedir.',
         },
@@ -78,10 +74,12 @@ export const LANDING_PAGES_DATA = {
             presentation: 'Precios por volumen',
             description: 'Restaurantes, revendedores y plazas de mercado.',
             benefits: [
-                { title: 'Precio', detail: 'por volumen' },
-                { title: 'Mezcla', detail: 'a tu gusto' },
-                { title: 'Entrega', detail: 'programada' },
+                { icon: 'balance' as const, title: 'Precio', detail: 'por volumen' },
+                { icon: 'shuffle' as const, title: 'Mezcla', detail: 'a tu gusto' },
+                { icon: 'local_shipping' as const, title: 'Entrega', detail: 'programada' },
             ],
+            /** Recortes que se apilan en la tarjeta (slugs de `items`). */
+            cutouts: ['bagre', 'cachama', 'mojarra-roja'],
             note: 'Pedido a tu medida',
             ctaText: 'Cotizar',
             whatsappTopic: 'surtido por mayor',

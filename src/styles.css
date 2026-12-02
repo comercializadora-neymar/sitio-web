@@ -199,3 +199,32 @@
   }
 }
 
+
+/* ---------- Rediseño v2 · Cinta de ciudades ---------- */
+
+/* La pista lleva dos copias de la lista: moverla -50% la deja igual que al inicio. */
+@keyframes ribbon-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@layer components {
+  .ribbon-track {
+    animation: ribbon-scroll 30s linear infinite;
+  }
+
+  .ribbon-track:hover,
+  .ribbon-track.ribbon-paused {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ribbon-track {
+    animation: none;
+  }
+}
