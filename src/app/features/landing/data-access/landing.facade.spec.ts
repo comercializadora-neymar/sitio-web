@@ -55,4 +55,46 @@ describe('LandingFacade', () => {
             expect(facade.serviceItems()).toEqual(LANDING_PAGES_DATA.services.items);
         });
     });
+    describe('Datos de productos', () => {
+        const items = LANDING_PAGES_DATA.products.items;
+
+        it('should list the five products of the redesign in hero order', () => {
+            expect(items.map((p) => p.name)).toEqual([
+                'Bocachico',
+                'Bagre',
+                'Mojarra roja',
+                'Mojarra negra',
+                'Cachama',
+            ]);
+        });
+
+        it('should keep price equal to the largest size price (used by SEO JSON-LD)', () => {
+            for (const product of items) {
+                const grande = product.sizes?.find((size) => size.label === 'Grande');
+                expect(grande?.pricePerKg).toBe(product.price);
+            }
+        });
+
+        it('should define three sizes sorted from cheapest to most expensive', () => {
+            for (const product of items) {
+                const prices = product.sizes?.map((size) => size.pricePerKg) ?? [];
+                expect(prices).toHaveLength(3);
+                expect([...prices].sort((a, b) => a - b)).toEqual(prices);
+            }
+        });
+
+        it('should give every product an origin, a cutout and a hero theme', () => {
+            for (const product of items) {
+                expect(['rio', 'cultivo']).toContain(product.origin);
+                expect(product.cutout?.basePath).toBe(`/productos/${product.slug}`);
+                expect(product.theme?.background).toMatch(/^bg-v-/);
+                expect(product.theme?.word).toMatch(/^text-v-/);
+            }
+        });
+
+        it('should not include the removed "+50 aliados" stat', () => {
+            const values = LANDING_PAGES_DATA.trustBar.items.map((item) => item.value);
+            expect(values).not.toContain('+50 aliados');
+        });
+    });
 });
