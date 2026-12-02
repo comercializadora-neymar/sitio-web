@@ -21,10 +21,16 @@ export interface ProductCutout {
   aspectRatio: number;
 }
 
-/** Colores del producto en el hero: clases de Tailwind del fondo y de la palabra gigante. */
+/** Colores del producto en el hero: clases de Tailwind (se escriben completas para que Tailwind las detecte). */
 export interface ProductTheme {
+  /** Fondo, p. ej. 'bg-v-azul'. */
   background: string;
+  /** Palabra gigante, p. ej. 'text-v-amarillo'. */
   word: string;
+  /** Texto sobre el fondo con contraste AA, p. ej. 'text-white' o 'text-v-tinta'. */
+  text?: string;
+  /** Borde del cuadrito seleccionado, p. ej. 'outline-white'. */
+  outline?: string;
 }
 
 export interface Product {

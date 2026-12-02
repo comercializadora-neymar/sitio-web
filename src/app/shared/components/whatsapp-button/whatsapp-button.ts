@@ -23,7 +23,6 @@ const BLOCK_LABEL: Record<WhatsappButtonSize, string> = {
   selector: 'app-whatsapp-button',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [SvgIconComponent],
-  host: { class: 'inline-flex' },
   template: `
     <a
       [href]="href()"

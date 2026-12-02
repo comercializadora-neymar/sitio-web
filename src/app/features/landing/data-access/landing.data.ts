@@ -16,23 +16,11 @@ export const LANDING_PAGES_DATA = {
                 text: 'Criada en cultivos piscícolas y seleccionada a diario. Pídela por WhatsApp y te llega con cadena de frío.',
             },
         },
-        badge: '— PESCA ARTESANAL DEL MAGDALENA —',
+        /** H1 de la página (solo para lectores de pantalla y buscadores; se conserva el actual). */
         title: 'Del río a tu mesa,\nfrescura que se siente.',
-        imageUrl: '/image-hero.webp',
-        imageAlt: 'Atardecer en el río Magdalena desde el punte roncador con vista hacia magangué.',
-        subtitle: 'Bagre, bocachico y tilapia capturados a mano por pescadores de Magangué, Bolívar. Tres generaciones trabajando el río Magdalena.',
-        ctaButtons: [
-            {
-                label: 'Pedir por WhatsApp',
-                type: 'primary' as const,
-                href: 'https://wa.me/+573148058632?text=Hola,%20quisiera%20información',
-            },
-            {
-                label: 'Ver catálogo',
-                type: 'secondary' as const,
-                href: '#productos',
-            },
-        ],
+        selectorLabel: 'Elige tu pescado',
+        /** Cambio automático de producto, en milisegundos. */
+        autoplayMs: 5000,
     },
     trustBar: {
         cities: ['Magangué', 'Mompox', 'Cartagena', 'Barranquilla', 'Sincelejo', 'Todo el país'],
@@ -118,7 +106,12 @@ export const LANDING_PAGES_DATA = {
                     { label: 'Grande', weightRange: '400–600 g', pricePerKg: 16000 },
                 ],
                 cutout: { basePath: '/productos/bocachico', widths: [160, 480, 800, 1200, 1600], aspectRatio: 2.538 },
-                theme: { background: 'bg-v-azul', word: 'text-v-amarillo' },
+                theme: {
+                    background: 'bg-v-azul',
+                    word: 'text-v-amarillo',
+                    text: 'text-white',
+                    outline: 'outline-white',
+                },
             },
             {
                 name: 'Bagre',
@@ -139,7 +132,12 @@ export const LANDING_PAGES_DATA = {
                     { label: 'Grande', weightRange: '+7 kg', pricePerKg: 24000 },
                 ],
                 cutout: { basePath: '/productos/bagre', widths: [160, 480, 800, 1200, 1600], aspectRatio: 3.116 },
-                theme: { background: 'bg-v-amarillo', word: 'text-v-naranja' },
+                theme: {
+                    background: 'bg-v-amarillo',
+                    word: 'text-v-naranja',
+                    text: 'text-v-tinta',
+                    outline: 'outline-v-tinta',
+                },
             },
             {
                 name: 'Mojarra roja',
@@ -160,7 +158,12 @@ export const LANDING_PAGES_DATA = {
                     { label: 'Grande', weightRange: '450–600 g', pricePerKg: 16000 },
                 ],
                 cutout: { basePath: '/productos/mojarra-roja', widths: [160, 480, 800, 1200], aspectRatio: 1.363 },
-                theme: { background: 'bg-v-naranja', word: 'text-v-rosa' },
+                theme: {
+                    background: 'bg-v-naranja',
+                    word: 'text-v-rosa',
+                    text: 'text-v-tinta',
+                    outline: 'outline-v-tinta',
+                },
             },
             {
                 name: 'Mojarra negra',
@@ -181,7 +184,12 @@ export const LANDING_PAGES_DATA = {
                     { label: 'Grande', weightRange: '450–600 g', pricePerKg: 14000 },
                 ],
                 cutout: { basePath: '/productos/mojarra-negra', widths: [160, 480, 800, 1200], aspectRatio: 1.742 },
-                theme: { background: 'bg-v-rosa', word: 'text-v-azul' },
+                theme: {
+                    background: 'bg-v-rosa',
+                    word: 'text-v-azul',
+                    text: 'text-v-tinta',
+                    outline: 'outline-v-tinta',
+                },
             },
             {
                 name: 'Cachama',
@@ -202,7 +210,12 @@ export const LANDING_PAGES_DATA = {
                     { label: 'Grande', weightRange: '0,8–1,2 kg', pricePerKg: 12000 },
                 ],
                 cutout: { basePath: '/productos/cachama', widths: [160, 480, 800, 1200], aspectRatio: 0.982 },
-                theme: { background: 'bg-v-celeste', word: 'text-v-azul' },
+                theme: {
+                    background: 'bg-v-celeste',
+                    word: 'text-v-azul',
+                    text: 'text-v-tinta',
+                    outline: 'outline-v-tinta',
+                },
             },
         ] as Product[],
     },

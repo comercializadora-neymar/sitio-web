@@ -45,7 +45,10 @@ import { WhatsappService } from '../../../core/services/whatsapp.service';
         {{ appInfo.contact.orderCutoff }}
       </p>
 
-      <app-whatsapp-button class="hidden lg:inline-flex" variant="pill" [href]="whatsappLink" />
+      <!-- El contenedor controla la visibilidad: la clase "hidden" no debe ir en el host del botón -->
+      <div class="hidden lg:block">
+        <app-whatsapp-button variant="pill" [href]="whatsappLink" />
+      </div>
 
       <!-- Acciones (celular y tableta) -->
       <div class="flex items-center gap-1.5 lg:hidden">

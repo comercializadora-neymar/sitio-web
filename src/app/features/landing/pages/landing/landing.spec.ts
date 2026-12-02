@@ -59,6 +59,11 @@ describe('Landing', () => {
       ctaFinal: signal(LANDING_PAGES_DATA.ctaFinal),
       productItems: signal(LANDING_PAGES_DATA.products.items),
       serviceItems: signal(LANDING_PAGES_DATA.services.items),
+      heroProducts: signal(LANDING_PAGES_DATA.products.items),
+      heroIndex: signal(0),
+      heroProduct: signal(LANDING_PAGES_DATA.products.items[0]),
+      selectHeroProduct: vi.fn(),
+      nextHeroProduct: vi.fn(),
     };
 
     // Mock IntersectionObserver

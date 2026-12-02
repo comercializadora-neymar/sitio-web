@@ -97,4 +97,27 @@ describe('LandingFacade', () => {
             expect(values).not.toContain('+50 aliados');
         });
     });
+
+    describe('Hero', () => {
+        it('should start with the first product (Bocachico)', () => {
+            expect(facade.heroIndex()).toBe(0);
+            expect(facade.heroProduct()?.name).toBe('Bocachico');
+        });
+
+        it('should select a product by index', () => {
+            facade.selectHeroProduct(2);
+            expect(facade.heroProduct()?.name).toBe('Mojarra roja');
+        });
+
+        it('should wrap around when going past the last product', () => {
+            facade.selectHeroProduct(facade.heroProducts().length - 1);
+            facade.nextHeroProduct();
+            expect(facade.heroIndex()).toBe(0);
+        });
+
+        it('should wrap negative indexes to the end', () => {
+            facade.selectHeroProduct(-1);
+            expect(facade.heroProduct()?.name).toBe('Cachama');
+        });
+    });
 });

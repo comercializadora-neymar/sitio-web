@@ -85,3 +85,117 @@
   opacity: 1;
   transform: translateY(0);
 }
+
+/* ---------- Rediseño v2 · Hero ---------- */
+
+/* Nuevo color de fondo que se expande en círculo desde el cuadrito tocado. */
+@keyframes hero-wipe {
+  from {
+    clip-path: circle(0% at var(--wipe-x, 50%) var(--wipe-y, 50%));
+  }
+  to {
+    clip-path: circle(150% at var(--wipe-x, 50%) var(--wipe-y, 50%));
+  }
+}
+
+/* Letras de la palabra gigante que suben una por una. */
+@keyframes hero-letter {
+  from {
+    opacity: 0;
+    transform: translateY(40%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* El pescado cae desde arriba con un pequeño rebote (sin tocar la opacidad, para no retrasar el LCP). */
+@keyframes hero-drop {
+  0% {
+    transform: translateY(-18%);
+  }
+  70% {
+    transform: translateY(3%);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-fish-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes hero-fish-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(30%);
+  }
+}
+
+@keyframes hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@layer components {
+  .hero-wipe {
+    animation: hero-wipe 0.7s cubic-bezier(0.65, 0, 0.35, 1) both;
+  }
+
+  .hero-letter {
+    display: inline-block;
+    animation: hero-letter 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--i, 0) * 60ms);
+  }
+
+  .hero-drop {
+    animation: hero-drop 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .hero-fish-in {
+    animation: hero-fish-in 0.5s 0.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .hero-fish-out {
+    animation: hero-fish-out 0.4s cubic-bezier(0.55, 0, 1, 0.45) both;
+  }
+
+  .hero-fade-up {
+    animation: hero-fade-up 0.6s 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-wipe,
+  .hero-letter,
+  .hero-drop,
+  .hero-fish-in,
+  .hero-fish-out,
+  .hero-fade-up {
+    animation: none;
+  }
+
+  .hero-fish-out {
+    display: none;
+  }
+}
+

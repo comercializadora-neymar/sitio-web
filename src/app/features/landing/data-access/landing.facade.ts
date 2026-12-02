@@ -24,4 +24,28 @@ export class LandingFacade {
 
     public readonly productItems = computed<Product[]>(() => this.products().items);
     public readonly serviceItems = computed<Service[]>(() => this.services().items);
+
+    /** Productos que se pueden mostrar en el hero (tienen recorte y colores). */
+    public readonly heroProducts = computed<Product[]>(() =>
+        this.productItems().filter((p) => p.cutout && p.theme),
+    );
+
+    private readonly _heroIndex = signal(0);
+    public readonly heroIndex = this._heroIndex.asReadonly();
+    public readonly heroProduct = computed<Product | undefined>(
+        () => this.heroProducts()[this._heroIndex()],
+    );
+
+    /** Selecciona el producto del hero; los índices fuera de rango dan la vuelta. */
+    public selectHeroProduct(index: number): void {
+        const total = this.heroProducts().length;
+        if (total === 0) {
+            return;
+        }
+        this._heroIndex.set(((index % total) + total) % total);
+    }
+
+    public nextHeroProduct(): void {
+        this.selectHeroProduct(this._heroIndex() + 1);
+    }
 }
