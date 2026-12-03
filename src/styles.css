@@ -4,18 +4,14 @@
   /* Paleta oficial Comercializadora Neymar */
   --color-marino: #1E3A7B;
   --color-marino-oscuro: #0F2456;
-  --color-marino-medio: #2A5099;
   --color-naranja: #F0781E;
   --color-naranja-oscuro: #D2781E;
   --color-crema: #FBF7EC;
-  --color-arena: #EFE8D9;
-  --color-beige: #D9CBAB;
-  --color-marron: #4A3F2F;
-  --color-marron-claro: #6B5F4A;
-  --color-marron-suave: #8A7856;
   --color-whatsapp: #25D366;
   --color-white: #ffffff;
   --color-dorado: #C9952B;
+  /* Dorado oscurecido para texto pequeño sobre blanco (4,9:1, WCAG AA). */
+  --color-dorado-oscuro: #8F6A1E;
   /* Naranja aclarado para títulos pequeños sobre marino (contraste AA 5.1:1). */
   --color-naranja-claro: #FF9A4D;
 
@@ -28,10 +24,7 @@
   --color-v-crema: #F4EFE6;
   --color-v-tinta: #141414;
 
-  /* Tipografía */
-  --font-serif: 'Playfair Display', Georgia, serif;
-  --font-sans: 'Inter', system-ui, sans-serif;
-  /* Rediseño v2: Archivo para titulares, marca y cuerpo */
+  /* Tipografía: Archivo para titulares, marca y cuerpo */
   --font-archivo: 'Archivo', system-ui, sans-serif;
 }
 
@@ -48,25 +41,15 @@
   }
 
   body {
-    font-family: var(--font-body);
-    color: var(--color-text-light);
+    font-family: var(--font-archivo);
+    color: var(--color-v-tinta);
+    background-color: var(--color-v-crema);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-}
-
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
   }
 }
 
@@ -79,11 +62,16 @@
     transform 1s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Legacy delay classes removed as we now use [delay] input */
-
 .fade-in-up.animate {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* Con movimiento reducido solo queda el fundido, sin desplazamiento. */
+@media (prefers-reduced-motion: reduce) {
+  .fade-in-up {
+    transform: none;
+  }
 }
 
 /* ---------- Rediseño v2 · Hero ---------- */
@@ -94,7 +82,8 @@
     clip-path: circle(0% at var(--wipe-x, 50%) var(--wipe-y, 50%));
   }
   to {
-    clip-path: circle(150% at var(--wipe-x, 50%) var(--wipe-y, 50%));
+    /* 250 % cubre todo el hero desde cualquier punto (la diagonal es ~141 %). */
+    clip-path: circle(250% at var(--wipe-x, 50%) var(--wipe-y, 50%));
   }
 }
 
@@ -158,7 +147,8 @@
 
 @layer components {
   .hero-wipe {
-    animation: hero-wipe 0.7s cubic-bezier(0.65, 0, 0.35, 1) both;
+    /* `backwards`: al terminar la capa queda sin recorte, aunque cambie el tamaño de la ventana. */
+    animation: hero-wipe 0.7s cubic-bezier(0.65, 0, 0.35, 1) backwards;
   }
 
   .hero-letter {
@@ -225,6 +215,94 @@
 
 @media (prefers-reduced-motion: reduce) {
   .ribbon-track {
+    animation: none;
+  }
+}
+
+/* ---------- Rediseño v2 · Secciones del home ---------- */
+
+/* Para qué: la tarjeta nueva entra deslizando en vertical. */
+@keyframes uses-slide {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Testimonios: la etiqueta se balancea ±3° desde la argolla, alrededor de su giro base (--r). */
+@keyframes tag-swing {
+  from {
+    transform: rotate(calc(var(--r, 0deg) - 3deg));
+  }
+  to {
+    transform: rotate(calc(var(--r, 0deg) + 3deg));
+  }
+}
+
+/* Cierre: el bagre entra deslizando desde la derecha al aparecer en pantalla. */
+@keyframes cta-fish-in {
+  from {
+    opacity: 0;
+    translate: 40% 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@layer components {
+  .uses-slide {
+    animation: uses-slide 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .tag-swing {
+    transform: rotate(var(--r, 0deg));
+    transform-origin: 27px 50%;
+    animation: tag-swing 4s ease-in-out infinite alternate;
+  }
+
+  /* Solo donde el navegador soporta animaciones ligadas al scroll; en el resto queda quieto. */
+  @supports (animation-timeline: view()) {
+    .cta-fish {
+      animation: cta-fish-in linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 45%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uses-slide,
+  .tag-swing,
+  .cta-fish {
+    animation: none;
+  }
+}
+
+/* Navegación: el punto de "Pedidos hoy" parpadea suave. */
+@keyframes nav-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@layer components {
+  .nav-dot {
+    animation: nav-dot 2s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-dot {
     animation: none;
   }
 }

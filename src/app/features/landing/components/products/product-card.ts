@@ -44,7 +44,7 @@ import { WhatsappButton } from '../../../../shared/components/whatsapp-button/wh
     <div class="flex flex-col gap-2 px-5 pt-4.5 lg:px-6 lg:pt-5.5">
       @if (originLabel()) {
         <p
-          class="hidden text-[0.6875rem] font-bold tracking-[0.14em] text-v-tinta/60 uppercase sm:block"
+          class="hidden text-[0.6875rem] font-bold tracking-[0.14em] text-v-tinta/60 uppercase lg:block"
         >
           {{ originLabel() }}
         </p>
@@ -53,14 +53,14 @@ import { WhatsappButton } from '../../../../shared/components/whatsapp-button/wh
         {{ p.name }}
       </h3>
       @if (p.presentation) {
-        <p class="hidden text-xs font-semibold text-v-tinta/65 sm:block">{{ p.presentation }}</p>
+        <p class="hidden text-xs font-semibold text-v-tinta/65 lg:block">{{ p.presentation }}</p>
       }
       <p class="text-sm leading-[1.45] text-v-tinta/80 lg:text-[0.9375rem]">
         {{ p.shortDescription || p.description }}
       </p>
     </div>
 
-    <fieldset class="grid min-w-0 grid-cols-3 gap-1.5 px-5 pt-5.5 lg:px-6">
+    <fieldset class="grid min-w-0 grid-cols-3 gap-1.5 px-5 pt-5.5 lg:px-6 lg:pt-7.5">
       <legend class="sr-only">Talla de {{ p.name }}</legend>
       @for (size of sizes(); track size.label; let i = $index) {
         <label

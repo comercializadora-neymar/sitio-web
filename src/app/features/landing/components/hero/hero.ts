@@ -39,7 +39,7 @@ const LETTER_WIDTH_EM = 0.68;
   template: `
     @let current = product();
     <section
-      class="relative isolate flex h-svh min-h-[38rem] flex-col overflow-hidden pt-28 pb-8 font-archivo md:pt-[max(8rem,15svh)] lg:pb-14"
+      class="relative isolate flex h-full flex-col overflow-hidden pt-28 pb-8 font-archivo md:pt-[max(7rem,13svh)] lg:pb-12"
       [class]="current?.theme?.text"
       aria-labelledby="hero-titulo"
     >
@@ -59,7 +59,10 @@ const LETTER_WIDTH_EM = 0.68;
 
       @if (current) {
         <!-- Palabra gigante + pescado: ocupan el espacio libre, así el alto del hero no cambia entre productos -->
-        <div class="relative min-h-0 w-full flex-1" [style.font-size]="wordSize()">
+        <div
+          class="relative min-h-0 w-full flex-1 md:[--hero-gutter:6rem]"
+          [style.font-size]="wordSize()"
+        >
           @for (layer of wordLayer(); track layer.id) {
             <p
               class="absolute inset-x-0 top-0 text-center leading-none font-black tracking-[-0.04em] whitespace-nowrap uppercase select-none"
@@ -73,7 +76,7 @@ const LETTER_WIDTH_EM = 0.68;
           }
 
           <div
-            class="absolute inset-x-0 top-[clamp(2.5rem,calc(13vw-1rem),5.25rem)] bottom-0 z-10 mx-auto max-h-[25rem] w-[calc(100%+1.25rem)] max-w-[56.25rem] -translate-x-2.5 md:w-[calc(100%-3.75rem)] md:translate-x-0"
+            class="absolute inset-x-0 top-[max(2.5rem,0.41em)] bottom-0 z-10 mx-auto max-h-[max(25rem,44svh)] w-[calc(100%+1.25rem)] max-w-[max(56.25rem,100svh)] -translate-x-2.5 md:w-[calc(100%-3.75rem)] md:translate-x-0"
           >
             @for (layer of fishes(); track layer.id) {
               <div
@@ -111,20 +114,35 @@ const LETTER_WIDTH_EM = 0.68;
 
           <div class="flex flex-col gap-2.5 md:items-end md:self-end lg:gap-3">
             <div class="flex items-center gap-2">
-              <p class="text-sm font-bold lg:text-[0.9375rem]" [attr.aria-live]="autoplay() ? 'off' : 'polite'">
+              <p
+                class="text-sm font-bold lg:text-[0.9375rem]"
+                [attr.aria-live]="autoplay() ? 'off' : 'polite'"
+              >
                 {{ current.name }} · desde {{ fromPrice() | copPrice }}/kg
               </p>
               <button
                 type="button"
                 (click)="toggleAutoplay()"
                 class="flex size-7 items-center justify-center rounded-full bg-current/10 transition-colors hover:bg-current/20 focus-visible:outline-2 focus-visible:outline-current"
-                [attr.aria-label]="autoplay() ? 'Pausar el cambio automático de pescado' : 'Reanudar el cambio automático de pescado'"
+                [attr.aria-label]="
+                  autoplay()
+                    ? 'Pausar el cambio automático de pescado'
+                    : 'Reanudar el cambio automático de pescado'
+                "
               >
-                <app-svg-icon [icon]="autoplay() ? 'pause' : 'play_arrow'" size="16px" aria-hidden="true" />
+                <app-svg-icon
+                  [icon]="autoplay() ? 'pause' : 'play_arrow'"
+                  size="16px"
+                  aria-hidden="true"
+                />
               </button>
             </div>
 
-            <div role="group" [attr.aria-label]="hero().selectorLabel" class="grid grid-cols-5 gap-2 md:flex md:gap-2.5">
+            <div
+              role="group"
+              [attr.aria-label]="hero().selectorLabel"
+              class="grid grid-cols-5 gap-2 md:flex md:gap-2.5"
+            >
               @for (item of products(); track item.name; let i = $index) {
                 <button
                   type="button"
@@ -135,8 +153,12 @@ const LETTER_WIDTH_EM = 0.68;
                   [class.outline-3]="i === index()"
                   [class.outline-offset-0]="i === index()"
                   [class.border-transparent]="i === index()"
-                  [class.outline-white]="i === index() && current.theme?.outline === 'outline-white'"
-                  [class.outline-v-tinta]="i === index() && current.theme?.outline !== 'outline-white'"
+                  [class.outline-white]="
+                    i === index() && current.theme?.outline === 'outline-white'
+                  "
+                  [class.outline-v-tinta]="
+                    i === index() && current.theme?.outline !== 'outline-white'
+                  "
                   [attr.aria-pressed]="i === index()"
                   [attr.aria-label]="'Ver ' + item.name"
                 >
@@ -188,7 +210,7 @@ export class Hero {
   /** Tamaño de la palabra gigante para que siempre quepa en una línea. */
   readonly wordSize = computed(() => {
     const chars = Math.max(this.letters().length, 1);
-    return `min(12.875rem, calc((100vw - 2.5rem) / ${(chars * LETTER_WIDTH_EM).toFixed(2)}))`;
+    return `min(clamp(12.875rem, 22svh, 20rem), calc((100vw - var(--hero-gutter, 2.5rem)) / ${(chars * LETTER_WIDTH_EM).toFixed(2)}))`;
   });
 
   readonly copy = computed(() => {

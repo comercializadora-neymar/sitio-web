@@ -1,107 +1,52 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MapComponent } from './map';
 import { LandingFacade } from '../../data-access/landing.facade';
-import { Component, Directive, Input, input, signal } from '@angular/core';
-import { By } from '@angular/platform-browser';
 import { LANDING_PAGES_DATA } from '../../data-access/landing.data';
-import { SvgIconComponent } from '../../../../shared/icons/svg-icon.component';
-import { FadeInUpDirective } from '../../../../shared/directives/fade-in-up.directive';
+import { APP_SHARED_INFO } from '../../../../core/config/app-info';
+import { createLandingFacadeMock } from '../../testing/landing-facade.mock';
 
-@Component({
-  selector: 'app-svg-icon',
-  standalone: true,
-  template: ''
-})
-class MockSvgIconComponent {
-  icon = input<string>('');
-  size = input<string>('');
-  color = input<string>('');
-}
-
-@Directive({
-  selector: '[appFadeInUp]',
-  standalone: true
-})
-class MockFadeInUpDirective {
-  @Input() delay = 0;
-}
-
-describe('MapComponent', () => {
-  let component: MapComponent;
+describe('MapComponent (Visítanos)', () => {
   let fixture: ComponentFixture<MapComponent>;
-
-  beforeAll(() => {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    (window as any).IntersectionObserver = class {
-      // eslint-disable-next-line @typescript-eslint/no-empty-function
-      observe() { }
-      // eslint-disable-next-line @typescript-eslint/no-empty-function
-      unobserve() { }
-      // eslint-disable-next-line @typescript-eslint/no-empty-function
-      disconnect() { }
-    };
-  });
+  let element: HTMLElement;
 
   beforeEach(async () => {
-    const mockLandingFacade = {
-      map: signal(LANDING_PAGES_DATA.map)
-    };
-
     await TestBed.configureTestingModule({
       imports: [MapComponent],
-      providers: [
-        { provide: LandingFacade, useValue: mockLandingFacade }
-      ]
-    })
-      .overrideComponent(MapComponent, {
-        remove: { imports: [SvgIconComponent, FadeInUpDirective] },
-        add: { imports: [MockSvgIconComponent, MockFadeInUpDirective] }
-      })
-      .compileComponents();
+      providers: [{ provide: LandingFacade, useValue: createLandingFacadeMock() }],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(MapComponent);
-    component = fixture.componentInstance;
-    await fixture.whenStable();
-  });
-
-  it('should create', () => {
-    expect(component).toBeTruthy();
-  });
-
-  it('should render iframe with google maps', () => {
     fixture.detectChanges();
-    const compiled = fixture.nativeElement as HTMLElement;
-    const iframe = compiled.querySelector('iframe');
-    expect(iframe).toBeTruthy();
+    element = fixture.nativeElement as HTMLElement;
   });
 
-  it('should have safe map URL', () => {
-    expect(component.safeMapUrl).toBeTruthy();
+  it('should keep the #ubicacion anchor used by the navigation', () => {
+    expect(element.querySelector('section#ubicacion')).toBeTruthy();
   });
 
-  it('should use data from landing.data', () => {
-    expect(component.mapData()).toBeTruthy();
-    expect(component.mapData().embedUrl).toContain('google.com/maps');
+  it('should render the title, address and both schedules', () => {
+    expect(element.querySelector('h2')?.textContent).toContain('Visítanos');
+    expect(element.querySelector('address')?.textContent).toContain('Cra. 3 #20-29');
+    expect(element.querySelectorAll('dt').length).toBe(LANDING_PAGES_DATA.map.schedule.length);
   });
 
-  it('should render the section heading from mapData', () => {
-    fixture.detectChanges();
-    const heading = fixture.debugElement.query(By.css('h2')).nativeElement;
-    expect(heading.textContent).toContain(LANDING_PAGES_DATA.map.title);
+  it('should link the phone with tel:', () => {
+    const tel = element.querySelector('a[href^="tel:"]');
+    expect(tel?.getAttribute('href')).toBe(`tel:${APP_SHARED_INFO.contact.phonePrimary}`);
   });
 
-  it('should render clickable tel: links for both phones', () => {
-    fixture.detectChanges();
-    const telLinks = fixture.debugElement.queryAll(By.css('a[href^="tel:"]'));
-    expect(telLinks.length).toBeGreaterThanOrEqual(2);
+  it('should open the directions in a new tab with noopener', () => {
+    const cta = Array.from(element.querySelectorAll('a')).find((a) =>
+      a.textContent?.includes(LANDING_PAGES_DATA.map.directionsText),
+    );
+    expect(cta?.getAttribute('href')).toBe(LANDING_PAGES_DATA.map.directionsUrl);
+    expect(cta?.getAttribute('target')).toBe('_blank');
+    expect(cta?.getAttribute('rel')).toContain('noopener');
   });
 
-  it('should render directions CTA with rel containing noopener', () => {
-    fixture.detectChanges();
-    const compiled = fixture.nativeElement as HTMLElement;
-    const anchors = Array.from(compiled.querySelectorAll('a[target="_blank"]')) as HTMLAnchorElement[];
-    const cta = anchors.find(a => a.getAttribute('href') === LANDING_PAGES_DATA.map.directionsUrl);
-    expect(cta).toBeTruthy();
-    expect(cta!.getAttribute('rel')).toContain('noopener');
+  it('should embed Google Maps with an accessible title', () => {
+    const iframe = element.querySelector('iframe');
+    expect(iframe?.getAttribute('title')).toBe(LANDING_PAGES_DATA.map.mapTitle);
+    expect(fixture.componentInstance.mapData().embedUrl).toContain('google.com/maps');
   });
 });

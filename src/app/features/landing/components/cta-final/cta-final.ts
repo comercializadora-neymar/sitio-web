@@ -1,41 +1,56 @@
-import {
-  Component,
-  ChangeDetectionStrategy,
-  inject,
-} from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { NgOptimizedImage } from '@angular/common';
 import { LandingFacade } from '../../data-access/landing.facade';
+import { WhatsappService } from '../../../../core/services/whatsapp.service';
+import { WhatsappButton } from '../../../../shared/components/whatsapp-button/whatsapp-button';
 
+/** Cierre: "¿Qué vas a pedir hoy?" sobre naranja, con un bagre grande que entra deslizando. */
 @Component({
   selector: 'app-cta-final',
-  standalone: true,
-  imports: [CommonModule],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [NgOptimizedImage, WhatsappButton],
+  host: { class: 'block' },
   template: `
-    <section class="bg-marino py-16 px-6 sm:px-8 lg:px-12">
-     <div class="max-w-6xl mx-auto grid grid-cols-1 gap-6 lg:gap-10 lg:grid-cols-2 items-center">
-    <div class="text-center lg:text-left">
-        <h2 class="text-3xl sm:text-4xl font-serif font-bold text-crema mb-3 sm:mb-4">
-          {{ ctaFinal().title }}
-        </h2>
-        <p class="text-crema text-lg sm:text-xl mb-8 sm:mb-10">
-          {{ ctaFinal().subtitle }}
-        </p>
-
-      </div>
-       <a
-          [href]="ctaFinal().ctaLink"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="w-full sm:w-auto sm:min-w-[16rem] justify-self-center lg:justify-self-end bg-naranja hover:bg-naranja-oscuro text-white font-sans text-center font-semibold py-3 sm:py-4 px-8 sm:px-10 rounded transition-colors duration-300 inline-flex items-center justify-center"
+    <section
+      class="relative isolate h-140 overflow-hidden bg-v-naranja font-archivo text-white sm:h-160"
+      aria-labelledby="cierre-titulo"
+    >
+      <div
+        class="mx-auto flex h-full max-w-324 flex-col items-start gap-10 px-5 pt-16 sm:px-10 lg:box-content lg:gap-25 lg:px-18 lg:pt-27.5"
+      >
+        <h2
+          id="cierre-titulo"
+          class="max-w-160 text-[3.5rem] leading-[0.95] font-black tracking-[-0.04em] text-balance sm:text-[5.25rem] lg:text-[7.5rem]"
         >
-          {{ ctaFinal().ctaText }} →
-        </a>
+          {{ cta().title }}
+        </h2>
+        <app-whatsapp-button [href]="link" size="lg" />
+      </div>
+
+      @if (cutoutPath(); as path) {
+        <div
+          class="cta-fish absolute -bottom-12 -left-[4%] -z-10 h-87 w-[128%] -rotate-6 sm:-bottom-10 sm:left-[3%] sm:h-90 sm:w-[105%] lg:top-30 lg:-right-29 lg:bottom-auto lg:left-auto lg:h-[41.3rem] lg:w-[65.8rem]"
+          aria-hidden="true"
+        >
+          <img
+            [ngSrc]="path"
+            ngSrcset="800w, 1200w, 1600w"
+            sizes="(min-width: 1024px) 1053px, 130vw"
+            alt=""
+            fill
+            class="object-contain"
+          />
         </div>
+      }
     </section>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CtaFinalComponent {
   private readonly facade = inject(LandingFacade);
-  ctaFinal = this.facade.ctaFinal;
+
+  protected readonly cta = this.facade.ctaFinal;
+  protected readonly link = inject(WhatsappService).getLink();
+  protected readonly cutoutPath = computed(
+    () => this.facade.productItems().find((p) => p.slug === this.cta().cutout)?.cutout?.basePath,
+  );
 }

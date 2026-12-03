@@ -67,18 +67,18 @@ const FISH_LAYOUT = [
 
     <div class="flex flex-col gap-2 px-5 pt-4.5 lg:px-6 lg:pt-5.5">
       <p
-        class="hidden text-[0.6875rem] font-bold tracking-[0.14em] text-v-tinta/60 uppercase sm:block"
+        class="hidden text-[0.6875rem] font-bold tracking-[0.14em] text-v-tinta/60 uppercase lg:block"
       >
         {{ o.eyebrow }}
       </p>
       <h3 class="text-[1.625rem] leading-tight font-black tracking-[-0.03em] lg:text-[1.875rem]">
         {{ o.title }}
       </h3>
-      <p class="hidden text-xs font-semibold text-v-tinta/65 sm:block">{{ o.presentation }}</p>
+      <p class="hidden text-xs font-semibold text-v-tinta/65 lg:block">{{ o.presentation }}</p>
       <p class="text-sm leading-[1.45] text-v-tinta/80 lg:text-[0.9375rem]">{{ o.description }}</p>
     </div>
 
-    <ul class="grid grid-cols-3 gap-1.5 px-5 pt-5.5 lg:px-6">
+    <ul class="grid grid-cols-3 gap-1.5 px-5 pt-5.5 lg:px-6 lg:pt-7.5">
       @for (benefit of o.benefits; track benefit.title) {
         <li
           class="flex flex-col items-center gap-0.5 rounded-[10px] border border-v-tinta/13 bg-v-crema px-1 py-2 text-center"

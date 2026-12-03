@@ -59,7 +59,7 @@ interface RibbonItem {
       <button
         type="button"
         (click)="paused.set(!paused())"
-        class="absolute top-1/2 right-2 flex size-8 -translate-y-1/2 items-center justify-center rounded-full bg-v-azul/80 ring-1 ring-white/40 transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:hidden"
+        class="absolute top-1/2 left-2 flex size-8 -translate-y-1/2 items-center justify-center rounded-full bg-v-azul/80 ring-1 ring-white/40 transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:hidden"
         [attr.aria-label]="
           paused() ? 'Reanudar la cinta de ciudades' : 'Pausar la cinta de ciudades'
         "
