@@ -16,13 +16,42 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Install pnpm
-        run: npm install -g pnpm
+        uses: pnpm/action-setup@v4
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '20'
           cache: 'pnpm'
+
+      - name: Create dummy environment files
+        run: |
+          mkdir -p src/environments
+          cat <<EOF > src/environments/environment.model.ts
+          export interface Environment {
+            production: boolean;
+            firebase?: {
+              projectId: string;
+              appId: string;
+              storageBucket: string;
+              apiKey: string;
+              authDomain: string;
+              messagingSenderId: string;
+            };
+          }
+          EOF
+          cat <<EOF > src/environments/environment.ts
+          import { Environment } from './environment.model';
+          export const environment: Environment = {
+            production: false
+          };
+          EOF
+          cat <<EOF > src/environments/environment.prod.ts
+          import { Environment } from './environment.model';
+          export const environment: Environment = {
+            production: true
+          };
+          EOF
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -44,13 +73,50 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Install pnpm
-        run: npm install -g pnpm
+        uses: pnpm/action-setup@v4
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '20'
           cache: 'pnpm'
+
+      - name: Create dummy environment files
+        run: |
+          mkdir -p src/environments
+          cat <<EOF > src/environments/environment.model.ts
+          export interface Environment {
+            production: boolean;
+            firebase?: {
+              projectId: string;
+              appId: string;
+              storageBucket: string;
+              apiKey: string;
+              authDomain: string;
+              messagingSenderId: string;
+            };
+          }
+          EOF
+          cat <<EOF > src/environments/environment.ts
+          import { Environment } from './environment.model';
+          export const environment: Environment = {
+            production: false
+          };
+          EOF
+          cat <<EOF > src/environments/environment.prod.ts
+          import { Environment } from './environment.model';
+          export const environment: Environment = {
+            production: true,
+            firebase: {
+              projectId: '${{ secrets.FIREBASE_PROJECT_ID }}',
+              appId: '${{ secrets.FIREBASE_APP_ID }}',
+              storageBucket: '${{ secrets.FIREBASE_STORAGE_BUCKET }}',
+              apiKey: '${{ secrets.FIREBASE_API_KEY }}',
+              authDomain: '${{ secrets.FIREBASE_AUTH_DOMAIN }}',
+              messagingSenderId: '${{ secrets.FIREBASE_MESSAGING_SENDER_ID }}'
+            }
+          };
+          EOF
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
