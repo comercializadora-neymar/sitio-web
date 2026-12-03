@@ -1,4 +1,4 @@
-// Genera las imágenes responsivas del rediseño (AVIF + WebP por ancho).
+// Genera las imágenes responsivas del rediseño (WebP por ancho; el loader de imágenes solo sirve WebP).
 // Uso manual (no corre en el build): pnpm images
 // Fuentes: design/img/. Salida: public/productos/, public/redes/ y public/marca/.
 import { mkdir } from 'node:fs/promises';
@@ -39,12 +39,12 @@ const REDES = {
 };
 const ANCHOS_REDES = [400, 800];
 
-async function guardar(base, destino, ancho, { avif, webp }) {
-  const redimensionada = base.clone().resize({ width: ancho, withoutEnlargement: true });
-  await Promise.all([
-    redimensionada.clone().avif({ quality: avif, effort: 5 }).toFile(`${destino}.avif`),
-    redimensionada.clone().webp({ quality: webp, effort: 6, alphaQuality: 100 }).toFile(`${destino}.webp`),
-  ]);
+async function guardar(base, destino, ancho, { webp }) {
+  await base
+    .clone()
+    .resize({ width: ancho, withoutEnlargement: true })
+    .webp({ quality: webp, effort: 6, alphaQuality: 100 })
+    .toFile(`${destino}.webp`);
 }
 
 async function main() {
@@ -52,10 +52,14 @@ async function main() {
   await mkdir(OUT_REDES, { recursive: true });
   await mkdir(OUT_MARCA, { recursive: true });
 
-  const logo = await sharp(path.join(SRC, LOGO)).ensureAlpha().trim({ threshold: 8 }).png().toBuffer();
+  const logo = await sharp(path.join(SRC, LOGO))
+    .ensureAlpha()
+    .trim({ threshold: 8 })
+    .png()
+    .toBuffer();
   await Promise.all(
     ANCHOS_LOGO.map((ancho) =>
-      guardar(sharp(logo), path.join(OUT_MARCA, `logo-${ancho}`), ancho, { avif: 70, webp: 90 }),
+      guardar(sharp(logo), path.join(OUT_MARCA, `logo-${ancho}`), ancho, { webp: 90 }),
     ),
   );
   console.log(`logo → ${ANCHOS_LOGO.join(', ')}`);
@@ -71,7 +75,7 @@ async function main() {
     const anchos = ANCHOS_PRODUCTO.filter((ancho) => ancho <= info.width);
     await Promise.all(
       anchos.map((ancho) =>
-        guardar(base, path.join(OUT_PRODUCTOS, `${nombre}-${ancho}`), ancho, { avif: 60, webp: 82 }),
+        guardar(base, path.join(OUT_PRODUCTOS, `${nombre}-${ancho}`), ancho, { webp: 82 }),
       ),
     );
     console.log(`${nombre}: ${info.width}x${info.height} → ${anchos.join(', ')}`);
@@ -81,7 +85,7 @@ async function main() {
     const base = sharp(path.join(SRC, archivo)).rotate();
     await Promise.all(
       ANCHOS_REDES.map((ancho) =>
-        guardar(base, path.join(OUT_REDES, `${nombre}-${ancho}`), ancho, { avif: 55, webp: 80 }),
+        guardar(base, path.join(OUT_REDES, `${nombre}-${ancho}`), ancho, { webp: 80 }),
       ),
     );
     console.log(`${nombre} → ${ANCHOS_REDES.join(', ')}`);
