@@ -4,13 +4,15 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
+    "prebuild": "node scripts/generate-sitemap.js",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "test:watch": "ng test --watch",
     "serve:ssr:sitio-web": "node dist/sitio-web/server/server.mjs",
     "prepare": "husky",
-    "lint": "ng lint"
+    "lint": "ng lint",
+    "images": "node scripts/optimize-images.mjs"
   },
   "prettier": {
     "printWidth": 100,
@@ -35,6 +37,7 @@
     "@angular/platform-browser": "^21.0.0",
     "@angular/platform-server": "^21.0.0",
     "@angular/router": "^21.0.0",
+    "@angular/service-worker": "^21.1.1",
     "@angular/ssr": "^21.0.5",
     "compression": "^1.8.1",
     "express": "^5.1.0",
@@ -64,6 +67,7 @@
     "lint-staged": "^16.2.7",
     "postcss": "^8.5.6",
     "prettier": "^3.7.4",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.1.18",
     "typescript": "~5.9.2",
     "typescript-eslint": "8.47.0",

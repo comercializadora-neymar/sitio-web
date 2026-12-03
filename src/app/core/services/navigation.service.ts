@@ -27,6 +27,12 @@ export class NavigationService {
             return;
         }
 
+        // "inicio" está en la navegación fija: en la home basta con volver arriba.
+        if (targetId === 'inicio') {
+            this.document.defaultView?.scrollTo({ top: 0, behavior: 'smooth' });
+            return;
+        }
+
         const element = this.document.getElementById(targetId);
 
         if (element) {

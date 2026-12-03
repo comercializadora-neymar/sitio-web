@@ -61,6 +61,38 @@ const angularApp = new AngularNodeAppEngine();
  */
 
 /**
+ * Serve dynamic robots.txt
+ */
+app.get('/robots.txt', (req, res) => {
+  res.type('text/plain');
+
+  // Here you can inject dynamic conditions, e.g. based on environment:
+  // const isProd = process.env['NODE_ENV'] === 'production';
+  // const disallow = isProd ? '' : '/';
+  const robots = `User-agent: *
+Allow: /
+
+Disallow: /*.js.map
+Disallow: /*.css.map
+Disallow: /3rdpartylicenses.txt
+
+User-agent: Google-Extended
+Allow: /
+User-agent: GPTBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://comercializadora-neymar.com/sitemap.xml`;
+
+  res.send(robots);
+});
+
+/**
  * Serve static files from /browser
  */
 app.use(

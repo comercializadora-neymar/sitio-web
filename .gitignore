@@ -53,3 +53,8 @@ src/environments/environment.prod.ts
 src/environments/environment.development.ts
 !src/environments/environment.template.ts
 !src/environments/environment.model.ts
+
+.SEO_FIX_PHASE1_REPORT.md
+skills-lock.json
+.agents/
+design/

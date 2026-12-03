@@ -1,218 +1,92 @@
-import { ChangeDetectionStrategy, Component, signal, computed, inject, effect } from '@angular/core';
-import { CommonModule, NgOptimizedImage } from '@angular/common';
-import { FadeInUpDirective } from '../../../../shared/directives/fade-in-up.directive';
-import { Product } from '../../../../core/models/product.model';
-import { WhatsappService } from '../../../../core/services/whatsapp.service';
-import { FallbackImageDirective } from '../../../../shared/directives/fallback-image.directive';
+import { ChangeDetectionStrategy, Component, effect, inject } from '@angular/core';
 import { LandingFacade } from '../../data-access/landing.facade';
 import { SeoService } from '../../../../core/services/seo.service';
+import { FadeInUpDirective } from '../../../../shared/directives/fade-in-up.directive';
+import { SvgIconComponent } from '../../../../shared/icons/svg-icon.component';
+import { ProductCard } from './product-card';
+import { BulkCard } from './bulk-card';
 
+/**
+ * Catálogo del rediseño: título, aviso de temporada y 6 tarjetas (5 productos + surtido por
+ * mayor) en una grilla cuyas tarjetas usan `subgrid`, así nombre, tallas y botón quedan a la
+ * misma altura en toda la fila. Publica el JSON-LD de productos (`price` = talla Grande).
+ */
 @Component({
   selector: 'app-products',
-  standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule, NgOptimizedImage, FadeInUpDirective, FallbackImageDirective],
-  styles: [
-    `
-      .marquee-inner {
-        animation: marqueeScroll linear infinite;
-      }
-
-      @keyframes marqueeScroll {
-        0% {
-          transform: translateX(0%);
-        }
-        100% {
-          transform: translateX(-50%);
-        }
-      }
-    `,
-  ],
+  imports: [FadeInUpDirective, SvgIconComponent, ProductCard, BulkCard],
   template: `
-    <section class="py-16 bg-gray-50">
-      <div class="container mx-auto px-4">
-        <div class="text-center mb-12">
-          <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4" appFadeInUp>
-            {{ productsData().title }}
-          </h2>
-          <p class="text-lg text-gray-600" appFadeInUp [delay]="100">
-            {{productsData().description}}
-          </p>
-        </div>
-
-        <div
-          class="overflow-hidden w-full relative max-w-6xl mx-auto"
-          (mouseenter)="pauseMarquee()"
-          (mouseleave)="resumeMarquee()"
-        >
-          <div
-            class="absolute left-0 top-0 h-full w-8 md:w-20 z-10 pointer-events-none bg-linear-to-r from-gray-50 to-transparent"
-          ></div>
-          <div
-            class="marquee-inner flex w-fit"
-            [style.animation-play-state]="paused() ? 'paused' : 'running'"
-            [style.animation-duration]="doubledProducts().length * 2500 + 'ms'"
+    @let data = productsData();
+    <section
+      class="bg-v-crema px-5 pt-16 pb-13 font-archivo text-v-tinta sm:px-10 sm:pt-22 sm:pb-19 lg:px-18 lg:pt-30 lg:pb-23"
+      aria-labelledby="catalogo-titulo"
+    >
+      <div class="mx-auto flex max-w-324 flex-col gap-6 sm:gap-8 lg:gap-12">
+        <header class="flex flex-col gap-3">
+          <h2
+            id="catalogo-titulo"
+            appFadeInUp
+            class="text-[2.5rem] leading-none font-black tracking-[-0.035em] text-balance sm:text-[3.5rem] lg:text-7xl"
           >
-            <div
-              class="flex transition-transform duration-300 ease-out will-change-transform"
-              [style.transform]="'translateX(' + centerOffset() + 'px)'"
-            >
-              @for (product of doubledProducts(); track $index) {
-                <div
-                  class="group w-64 h-80 mx-4 [perspective:1000px] cursor-pointer select-none"
-                  (click)="toggleFlip($index, $event)"
-                  (keydown.enter)="toggleFlip($index, $event)"
-                  (keydown.space)="toggleFlip($index, $event)"
-                  tabindex="0"
-                  role="button"
-                >
-                  <div
-                    class="relative w-full h-full transition-transform duration-500 [transform-style:preserve-3d]"
-                    [class.[transform:rotateY(180deg)]]="activeProductIndex() === $index"
-                  >
-                    <!-- Front Side -->
-                    <div
-                      class="absolute w-full h-full [backface-visibility:hidden] rounded-xl overflow-hidden shadow-lg bg-white border border-gray-100"
-                    >
-                      <img
-                        [ngSrc]="product.image || productsData().defaultImage"
-                        [appFallbackImage]="productsData().defaultImage"
-                        alt="{{ product.name }}"
-                        width="256"
-                        height="256"
-                        class="w-full h-64 object-cover"
-                      />
-                      <div class="p-4 flex flex-col justify-between h-16 bg-white">
-                        <div class="flex justify-between items-center">
-                          <h3 class="font-bold text-gray-800 text-lg leading-tight">
-                            {{ product.name }}
-                          </h3>
-                          <span class="text-sm font-semibold text-neymar-blue bg-blue-50 px-2 py-1 rounded">
-                            {{ '$' + product.price }}/kg
-                          </span>
-                        </div>
-                      </div>
-                    </div>
+            {{ data.title }}
+          </h2>
+          <p
+            appFadeInUp
+            [delay]="80"
+            class="max-w-130 text-[0.9375rem] leading-[1.45] text-v-tinta/75 lg:text-[1.0625rem]"
+          >
+            {{ data.description }}
+          </p>
+        </header>
 
-                    <!-- Back Side -->
-                    <div
-                      class="absolute w-full h-full [backface-visibility:hidden] [transform:rotateY(180deg)] rounded-xl shadow-lg bg-white border border-gray-200 p-4 flex flex-col"
-                    >
-                      <!-- Header -->
-                      <div class="flex items-center gap-3 border-b border-gray-100 pb-3 mb-3">
-                         <div class="size-10 rounded-full overflow-hidden border border-gray-200 shrink-0">
-                             <img
-                              [ngSrc]="product.image || productsData().defaultImage"
-                              [appFallbackImage]="productsData().defaultImage"
-                              alt="Miniatura de {{ product.name }}"
-                              width="40"
-                              height="40"
-                              class="w-full h-full object-cover"
-                             />
-                         </div>
-                         <div>
-                             <h3 class="font-bold text-gray-800 text-sm">{{ product.name }}</h3>
-                             <p class="text-xs text-gray-700">Pescado de Río</p>
-                         </div>
-                      </div>
-
-                      <!-- Details -->
-                      <div class="flex-1 space-y-2 overflow-y-auto">
-                        <p class="text-xs text-gray-600 leading-relaxed">{{ product.description }}</p>
-                        
-                        <div class="grid grid-cols-2 gap-2 text-xs mt-2">
-                             <div class="bg-gray-50 p-2 rounded">
-                                 <span class="block text-gray-600 text-[10px] uppercase">Temporada</span>
-                                 <span class="font-medium text-gray-700">{{product.season}}</span>
-                             </div>
-                             <div class="bg-gray-50 p-2 rounded">
-                                 <span class="block text-gray-600 text-[10px] uppercase">Disponibilidad</span>
-                                 <span class="font-medium text-gray-700">{{product.availability}}</span>
-                             </div>
-                        </div>
-                      </div>
-
-                      <!-- Footer / CTA -->
-                      <div class="mt-3 pt-2 border-t border-gray-100">
-                           <a
-                            [href]="whatsappLink(product.name)"
-                            target="_blank"
-                            aria-label="Comprar {{ product.name }} por WhatsApp"
-                            (click)="$event.stopPropagation()"
-                            class="w-full block text-center bg-[#075E54] hover:bg-[#128C7E] text-white py-2 rounded-lg text-sm font-bold transition-colors"
-                          >
-                            Comprar por WhatsApp
-                          </a>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              }
-            </div>
+        <aside
+          class="flex items-center gap-3.5 rounded-[14px] bg-v-amarillo px-4 py-3.5 sm:px-5.5 sm:py-4"
+          aria-labelledby="catalogo-aviso"
+        >
+          <span
+            class="flex size-9 shrink-0 items-center justify-center rounded-full bg-v-tinta text-v-amarillo sm:size-11"
+            aria-hidden="true"
+          >
+            <app-svg-icon [icon]="data.seasonNotice.icon" size="22px" />
+          </span>
+          <div class="flex flex-col gap-0.5">
+            <p id="catalogo-aviso" class="text-base font-extrabold sm:text-lg">
+              {{ data.seasonNotice.title }}
+            </p>
+            <p class="text-sm leading-[1.4] text-v-tinta/80 sm:text-[0.9375rem]">
+              {{ data.seasonNotice.text }}
+            </p>
           </div>
-          <div
-            class="absolute right-0 top-0 h-full w-8 md:w-40 z-10 pointer-events-none bg-linear-to-l from-gray-50 to-transparent"
-          ></div>
+        </aside>
+
+        <div class="grid gap-x-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-7">
+          @for (product of products(); track product.name; let i = $index) {
+            <app-product-card
+              appFadeInUp
+              [delay]="(i % 3) * 100"
+              [product]="product"
+              [originLabel]="product.origin ? data.originLabels[product.origin] : ''"
+            />
+          }
+          <app-bulk-card appFadeInUp [delay]="200" [offer]="data.bulk" [products]="products()" />
         </div>
       </div>
     </section>
   `,
 })
 export class Products {
-  private readonly whatsappService = inject(WhatsappService);
   private readonly landingFacade = inject(LandingFacade);
   private readonly seoService = inject(SeoService);
 
   readonly productsData = this.landingFacade.products;
-
-  products = signal<Product[]>(this.productsData().items);
-
-  doubledProducts = computed(() => [...this.products(), ...this.products()]);
-
-  paused = signal(false);
-  activeProductIndex = signal<number | null>(null);
-  centerOffset = signal(0);
+  readonly products = this.landingFacade.productItems;
 
   constructor() {
     effect(() => {
-      // Sincronizar el esquema SEO de productos de forma reactiva
-      const items = this.productsData().items;
+      const items = this.products();
       if (items.length > 0) {
         this.seoService.setProductsSchema(items);
       }
     });
-  }
-
-  pauseMarquee() {
-    this.paused.set(true);
-  }
-
-  resumeMarquee() {
-    this.paused.set(false);
-  }
-
-  toggleFlip(index: number, event?: Event) {
-    if (this.activeProductIndex() === index) {
-      this.activeProductIndex.set(null);
-      this.centerOffset.set(0);
-      this.resumeMarquee();
-    } else {
-      this.activeProductIndex.set(index);
-      this.pauseMarquee();
-
-      // Centrar tarjeta en móvil
-      if (window.innerWidth < 768 && event) {
-        const target = event.currentTarget as HTMLElement;
-        const rect = target.getBoundingClientRect();
-        const screenCenter = window.innerWidth / 2;
-        const cardCenter = rect.left + rect.width / 2;
-        const offset = screenCenter - cardCenter;
-        this.centerOffset.set(offset);
-      }
-    }
-  }
-
-  whatsappLink(productName: string): string {
-    return this.whatsappService.getLink(productName);
   }
 }

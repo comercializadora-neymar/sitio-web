@@ -1,131 +1,57 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Products } from './products';
-import { WhatsappService } from '../../../../core/services/whatsapp.service';
-import { LandingFacade } from '../../data-access/landing.facade';
-import { signal, computed } from '@angular/core';
-import { LANDING_PAGES_DATA } from '../../data-access/landing.data';
+import { computed, signal } from '@angular/core';
 import { vi } from 'vitest';
+import { Products } from './products';
+import { LandingFacade } from '../../data-access/landing.facade';
+import { LANDING_PAGES_DATA } from '../../data-access/landing.data';
+import { SeoService } from '../../../../core/services/seo.service';
 
 describe('Products', () => {
-  let component: Products;
   let fixture: ComponentFixture<Products>;
-
-  // Mock IntersectionObserver logic locally
-  beforeAll(() => {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    (window as any).IntersectionObserver = class {
-      // eslint-disable-next-line @typescript-eslint/no-empty-function
-      observe() { }
-      // eslint-disable-next-line @typescript-eslint/no-empty-function
-      unobserve() { }
-      // eslint-disable-next-line @typescript-eslint/no-empty-function
-      disconnect() { }
-    };
-  });
+  let element: HTMLElement;
+  const setProductsSchema = vi.fn();
 
   beforeEach(async () => {
+    window.IntersectionObserver = class {
+      observe = vi.fn();
+      unobserve = vi.fn();
+      disconnect = vi.fn();
+      takeRecords = vi.fn();
+    } as unknown as typeof IntersectionObserver;
+
     const mockLandingFacade = {
       products: signal(LANDING_PAGES_DATA.products),
-      productItems: computed(() => LANDING_PAGES_DATA.products.items)
+      productItems: computed(() => LANDING_PAGES_DATA.products.items),
     };
 
     await TestBed.configureTestingModule({
       imports: [Products],
       providers: [
-        { provide: LandingFacade, useValue: mockLandingFacade }
-      ]
+        { provide: LandingFacade, useValue: mockLandingFacade },
+        { provide: SeoService, useValue: { setProductsSchema } },
+      ],
     }).compileComponents();
 
     fixture = TestBed.createComponent(Products);
-    component = fixture.componentInstance;
-    await fixture.whenStable();
     fixture.detectChanges();
+    element = fixture.nativeElement as HTMLElement;
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  it('should render the catalog title as the section heading', () => {
+    expect(element.querySelector('h2')?.textContent).toContain('Un pescado para cada antojo');
   });
 
-  it('should have doubled products for marquee', () => {
-    expect(component.doubledProducts().length).toBe(component.products().length * 2);
+  it('should render one card per product plus the bulk card', () => {
+    const products = LANDING_PAGES_DATA.products.items.length;
+    expect(element.querySelectorAll('app-product-card').length).toBe(products);
+    expect(element.querySelectorAll('app-bulk-card').length).toBe(1);
   });
 
-  it('should pause marquee on mouse enter interaction', () => {
-    component.pauseMarquee();
-    expect(component.paused()).toBe(true);
+  it('should show the season notice', () => {
+    expect(element.textContent).toContain(LANDING_PAGES_DATA.products.seasonNotice.title);
   });
 
-  it('should resume marquee on mouse leave interaction', () => {
-    component.pauseMarquee();
-    component.resumeMarquee();
-    expect(component.paused()).toBe(false);
-  });
-
-  describe('toggleFlip', () => {
-    it('should set activeIndex and pause marquee when flipping a card', () => {
-      component.toggleFlip(0);
-      expect(component.activeProductIndex()).toBe(0);
-      expect(component.paused()).toBe(true);
-    });
-
-    it('should clear activeIndex, centerOffset and resume marquee when un-flipping', () => {
-      // Setup: active
-      component.centerOffset.set(100);
-      component.toggleFlip(0); // Activate
-
-      // Act: Toggle again to deactivate
-      component.toggleFlip(0);
-
-      expect(component.activeProductIndex()).toBeNull();
-      expect(component.centerOffset()).toBe(0);
-      expect(component.paused()).toBe(false);
-    });
-
-    it('should calculate specific center offset on mobile (mocking window)', () => {
-      // Mock window.innerWidth
-      Object.defineProperty(window, 'innerWidth', { writable: true, configurable: true, value: 500 });
-
-      const mockEvent = {
-        currentTarget: {
-          getBoundingClientRect: () => ({
-            left: 50,
-            width: 200,
-            // other props not needed for logic
-          })
-        }
-      } as unknown as Event;
-
-      component.toggleFlip(1, mockEvent);
-
-      // Calculation:
-      // screenCenter = 500 / 2 = 250
-      // cardCenter = 50 + (200 / 2) = 150
-      // offset = 250 - 150 = 100
-      expect(component.centerOffset()).toBe(100);
-    });
-
-    it('should NOT calculate center offset on desktop', () => {
-      // Mock window.innerWidth > 768
-      Object.defineProperty(window, 'innerWidth', { writable: true, configurable: true, value: 1024 });
-
-      const mockEvent = {
-        currentTarget: {
-          getBoundingClientRect: () => ({ left: 50, width: 200 })
-        }
-      } as unknown as Event;
-
-      component.toggleFlip(1, mockEvent);
-      expect(component.centerOffset()).toBe(0); // Should remain 0
-    });
-  });
-
-  it('should call WhatsappService.getLink when calling whatsappLink', () => {
-    const whatsappService = TestBed.inject(WhatsappService);
-    const spy = vi.spyOn(whatsappService, 'getLink');
-    const productName = 'Test Product';
-
-    component.whatsappLink(productName);
-
-    expect(spy).toHaveBeenCalledWith(productName);
+  it('should publish the products JSON-LD', () => {
+    expect(setProductsSchema).toHaveBeenCalledWith(LANDING_PAGES_DATA.products.items);
   });
 });

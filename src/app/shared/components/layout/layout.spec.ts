@@ -35,6 +35,12 @@ describe('LayoutComponent', () => {
     expect(compiled.querySelector('app-header')).toBeTruthy();
   });
 
+  it('should render the assistant instead of the old floating WhatsApp button', () => {
+    const compiled = fixture.nativeElement;
+    expect(compiled.querySelector('app-assistant')).toBeTruthy();
+    expect(compiled.querySelector('app-floating-whatsapp')).toBeNull();
+  });
+
   it('should render router-outlet', () => {
     const compiled = fixture.nativeElement;
     expect(compiled.querySelector('router-outlet')).toBeTruthy();

@@ -1,67 +1,102 @@
-import { Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { NgOptimizedImage } from '@angular/common';
 import { APP_SHARED_INFO } from '../../../core/config/app-info';
 
+/**
+ * Marca de la comercializadora: logo + "COMERCIALIZADORA" sobre "Neymar".
+ * - Pequeña (`isSmall`): navegación.
+ * - Grande: con "PESCA & DISTRIBUCIÓN" en dorado.
+ * - Banda (`isBand`): la grande a escala de la banda de marca.
+ */
 @Component({
   selector: 'app-brand',
-  standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [NgOptimizedImage],
   template: `
-    <div
-      class="flex items-center gap-2 transition-all"
-      [class]="isSmall() ? 'flex-row' : 'flex-col items-center'"
-    >
+    @if (isSmall()) {
       <div class="flex items-center gap-1.5">
         <img
-          [ngSrc]="appInfo.brand.icono.url"
-          [alt]="appInfo.brand.icono.ariaLabel"
-          [width]="isSmall() ? 46 : 202"
-          [height]="isSmall() ? 36 : 160"
-          class="object-contain h-auto"
-          [class]="isSmall() ? 'w-8 sm:w-9' : 'w-32 sm:w-42'"
+          [ngSrc]="appInfo.brand.icono.responsiveBase"
+          ngSrcset="96w, 192w"
+          sizes="46px"
+          [loaderParams]="{ fallbackWidth: 96 }"
+          alt=""
+          width="46"
+          height="36"
+          loading="eager"
+          class="h-9 w-[2.875rem] object-contain"
         />
-
-        <div class="flex flex-col justify-center">
+        <span class="flex flex-col items-center font-archivo text-marino">
+          <span class="text-[0.5625rem] leading-none font-extrabold tracking-[0.08em] uppercase">
+            {{ appInfo.brand.subName }}
+          </span>
+          <span class="text-[1.625rem] leading-none font-black tracking-[-0.04em]">
+            {{ appInfo.brand.name }}
+          </span>
+        </span>
+      </div>
+    } @else if (isBand()) {
+      <div class="flex items-center gap-3 lg:gap-6">
+        <img
+          [ngSrc]="appInfo.brand.icono.responsiveBase"
+          ngSrcset="192w, 324w"
+          sizes="(min-width: 1024px) 300px, 108px"
+          [loaderParams]="{ fallbackWidth: 324 }"
+          alt=""
+          width="300"
+          height="236"
+          class="h-auto w-27 object-contain md:w-37.5 lg:w-75"
+        />
+        <span class="flex flex-col items-center font-archivo text-marino">
           <span
-            class="font-display font-bold text-neymar-blue tracking-wider uppercase leading-none"
-            [class]="isSmall() ? 'text-[0.45rem] ml-0.5' : 'text-[0.7rem] sm:text-[1rem] ml-6'"
+            class="text-[0.6875rem] leading-none font-extrabold tracking-[0.13em] uppercase md:text-sm lg:text-[1.875rem]"
           >
             {{ appInfo.brand.subName }}
           </span>
-
           <span
-            class="font-display font-bold text-neymar-blue leading-tight"
-            [class]="
-              isSmall() ? 'text-[1.1rem] sm:text-[1.3rem]' : 'text-[3rem] sm:text-[4rem] mb-2'
-            "
+            class="text-[3.25rem] leading-none font-black tracking-[-0.03em] md:text-[4.5rem] lg:text-[8.125rem]"
           >
             {{ appInfo.brand.name }}
           </span>
-
-          @if (!isSmall()) {
-            <span
-              class="font-display font-semibold text-[0.6rem] sm:text-[0.9rem] text-[#b45309] uppercase tracking-[2px] ml-6"
-            >
-              {{ appInfo.brand.description }}
-            </span>
-          }
-        </div>
+          <span
+            class="mt-1.5 text-center text-[0.5625rem] font-bold tracking-[0.17em] text-dorado-oscuro uppercase md:text-[0.6875rem] lg:mt-3 lg:text-xl"
+          >
+            {{ appInfo.brand.description }}
+          </span>
+        </span>
       </div>
-
-      @if (!isSmall()) {
-        <div class="w-full text-center">
-          <hr
-            class="border-0 h-0.5 bg-linear-to-r from-transparent via-neymar-blue to-transparent my-2"
-          />
-          <div class="font-body italic text-neymar-blue text-[0.9rem] sm:text-[1.1rem]">
-            {{ appInfo.brand.slogan }}
-          </div>
-        </div>
-      }
-    </div>
+    } @else {
+      <div class="flex flex-col items-center gap-3.5 sm:flex-row">
+        <img
+          [ngSrc]="appInfo.brand.icono.responsiveBase"
+          ngSrcset="192w, 324w"
+          sizes="(min-width: 640px) 162px, 120px"
+          [loaderParams]="{ fallbackWidth: 324 }"
+          alt=""
+          width="162"
+          height="126"
+          class="h-auto w-30 object-contain sm:w-40.5"
+        />
+        <span class="flex flex-col items-center font-archivo text-marino">
+          <span
+            class="text-[0.8125rem] leading-none font-extrabold tracking-[0.15em] uppercase sm:text-[1.0625rem]"
+          >
+            {{ appInfo.brand.subName }}
+          </span>
+          <span class="mt-0.5 text-5xl leading-none font-black tracking-[-0.02em] sm:text-[4rem]">
+            {{ appInfo.brand.name }}
+          </span>
+          <span class="mt-3 text-center text-xs font-bold tracking-[0.17em] text-dorado uppercase">
+            {{ appInfo.brand.description }}
+          </span>
+        </span>
+      </div>
+    }
   `,
 })
 export class Brand {
   readonly appInfo = APP_SHARED_INFO;
-  isSmall = input(false);
+  readonly isSmall = input(false);
+  /** Versión de la banda de marca (antes del pie): logo de 300 px y "Neymar" a 130 px en escritorio. */
+  readonly isBand = input(false);
 }
