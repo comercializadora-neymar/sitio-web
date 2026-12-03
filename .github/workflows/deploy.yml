@@ -30,7 +30,6 @@ jobs:
           cat <<EOF > src/environments/environment.model.ts
           export interface Environment {
             production: boolean;
-            googleMapsApiKey: string;
             firebase?: {
               projectId: string;
               appId: string;
@@ -44,15 +43,13 @@ jobs:
           cat <<EOF > src/environments/environment.ts
           import { Environment } from './environment.model';
           export const environment: Environment = {
-            production: false,
-            googleMapsApiKey: 'DUMMY_KEY'
+            production: false
           };
           EOF
           cat <<EOF > src/environments/environment.prod.ts
           import { Environment } from './environment.model';
           export const environment: Environment = {
-            production: true,
-            googleMapsApiKey: 'DUMMY_KEY'
+            production: true
           };
           EOF
 
@@ -90,7 +87,6 @@ jobs:
           cat <<EOF > src/environments/environment.model.ts
           export interface Environment {
             production: boolean;
-            googleMapsApiKey: string;
             firebase?: {
               projectId: string;
               appId: string;
@@ -104,15 +100,13 @@ jobs:
           cat <<EOF > src/environments/environment.ts
           import { Environment } from './environment.model';
           export const environment: Environment = {
-            production: false,
-            googleMapsApiKey: 'DUMMY_KEY'
+            production: false
           };
           EOF
           cat <<EOF > src/environments/environment.prod.ts
           import { Environment } from './environment.model';
           export const environment: Environment = {
             production: true,
-            googleMapsApiKey: '${{ secrets.GOOGLE_MAPS_API_KEY }}',
             firebase: {
               projectId: '${{ secrets.FIREBASE_PROJECT_ID }}',
               appId: '${{ secrets.FIREBASE_APP_ID }}',

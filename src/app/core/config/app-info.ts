@@ -15,7 +15,7 @@ export const APP_SHARED_INFO = {
   nit: '1.053.000.737-3',
   social: {
     facebook: 'https://www.facebook.com/comercializadoraneymar/',
-    instagram: 'https://www.instagram.com/comercializadora_neymar/',
+    instagram: 'https://www.instagram.com/comercializadoraneymar',
   },
   contact: {
     phoneStringPrimary: '(+57) 314 805 8632',

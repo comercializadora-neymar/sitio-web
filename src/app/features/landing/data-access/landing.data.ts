@@ -2,7 +2,6 @@ import { Product } from '../../../core/models/product.model';
 import { SeoConfig } from '../../../core/models/seo-config.model';
 
 import { APP_SHARED_INFO } from '../../../core/config/app-info';
-import { environment } from '../../../../environments/environment';
 
 export const LANDING_PAGES_DATA = {
   hero: {
@@ -321,7 +320,7 @@ export const LANDING_PAGES_DATA = {
       {
         network: 'instagram' as const,
         name: 'Instagram',
-        handle: '@comercializadora_neymar',
+        handle: '@comercializadoraneymar',
         url: APP_SHARED_INFO.social.instagram,
         iconBox: 'bg-v-rosa',
         iconColor: '#141414',
@@ -389,7 +388,9 @@ export const LANDING_PAGES_DATA = {
     phoneLabel: 'Teléfono y WhatsApp',
     directionsText: 'Cómo llegar',
     mapTitle: 'Mapa: ubicación de Comercializadora Neymar en Magangué, Bolívar',
-    embedUrl: `https://www.google.com/maps/embed/v1/place?key=${environment.googleMapsApiKey}&q=Comercializadora+Neymar+-+Pesquera+y+Distribuci%C3%B3n`,
+    // Embed público de la ficha de Google (Compartir › Incorporar un mapa): no usa API key.
+    embedUrl:
+      'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3938.064751745224!2d-74.74274009999999!3d9.238507!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e5ec7eabc9796ef%3A0x31dc40808f9800da!2sComercializadora%20Neymar%20-%20Pesquera%20y%20Distribuci%C3%B3n!5e0!3m2!1ses-419!2sco!4v1796259683931!5m2!1ses-419!2sco',
     directionsUrl:
       'https://www.google.com/maps/dir/?api=1&destination=Comercializadora+Neymar+Magangu%C3%A9+Bol%C3%ADvar',
     cutout: 'mojarra-roja',

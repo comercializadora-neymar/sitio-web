@@ -10,7 +10,9 @@ import { WhatsappService } from '../../../core/services/whatsapp.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [SvgIconComponent, RouterLink],
   template: `
-    <footer class="bg-marino px-6 pt-16 pb-10 font-archivo text-white sm:px-10 lg:px-18 lg:pt-20">
+    <footer
+      class="bg-marino px-6 pt-16 pb-28 sm:pb-32 font-archivo text-white sm:px-10 lg:px-18 lg:pt-20"
+    >
       <div class="mx-auto max-w-6xl">
         <div
           class="grid gap-8 sm:grid-cols-[1fr_1fr_auto] sm:gap-10 lg:grid-cols-[18.75rem_1fr_16.25rem_15rem] lg:gap-14"

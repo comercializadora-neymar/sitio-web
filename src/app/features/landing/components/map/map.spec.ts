@@ -48,5 +48,6 @@ describe('MapComponent (Visítanos)', () => {
     const iframe = element.querySelector('iframe');
     expect(iframe?.getAttribute('title')).toBe(LANDING_PAGES_DATA.map.mapTitle);
     expect(fixture.componentInstance.mapData().embedUrl).toContain('google.com/maps');
+    expect(fixture.componentInstance.mapData().embedUrl).not.toContain('key=');
   });
 });
