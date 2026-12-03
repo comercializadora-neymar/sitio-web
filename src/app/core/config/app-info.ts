@@ -33,9 +33,18 @@ export const APP_SHARED_INFO = {
     /** Texto del botón principal de pedido por WhatsApp. */
     whatsappCta: 'Pide por WhatsApp',
     /** Hora límite para pedidos del día, visible en la navegación. */
-    orderCutoff: 'Pedidos hoy hasta las 5:00 p. m.',
+    orderCutoff: 'Pedidos hoy hasta las 5:00\u00a0p.\u00a0m.',
   },
-  schedules: ['Lunes a sábado: 7:00 a. m. – 5:00 p. m.', 'Domingo: 9:00 a. m. – 12:00 m.'],
+  /** Con espacios que no se parten ("a.\u00a0m."), para que la hora no quede cortada en dos líneas. */
+  schedules: [
+    'Lunes a sábado: 7:00\u00a0a.\u00a0m. – 5:00\u00a0p.\u00a0m.',
+    'Domingo: 9:00\u00a0a.\u00a0m. – 12:00\u00a0m.',
+  ],
+  /** Versión corta para el pie en celular y tableta. */
+  schedulesShort: [
+    'Lun – sáb: 7:00\u00a0a.\u00a0m. – 5:00\u00a0p.\u00a0m.',
+    'Dom: 9:00\u00a0a.\u00a0m. – 12:00\u00a0m.',
+  ],
   homeItem: {
     title: 'Inicio',
     ariaLabel: 'Ir a sección Inicio',
@@ -68,26 +77,22 @@ export const APP_SHARED_INFO = {
       href: '#ubicacion',
     },
   ],
-  helpButton: {
-    title: 'Ayuda',
-    ariaLabel: 'Ir a sección de Preguntas Frecuentes',
-    href: '#faq',
-  },
+
   legalItems: [
     {
-      title: 'Política de Privacidad',
+      title: 'Política de privacidad',
       ariaLabel: 'Abrir pagina de Política de Privacidad',
       href: 'politicas-de-privacidad',
     },
     {
-      title: 'Términos y Condiciones',
+      title: 'Términos y condiciones',
       ariaLabel: 'Abrir pagina de Términos y Condiciones',
       href: 'terminos-y-condiciones',
     },
     {
-      title: 'Aviso Legal',
+      title: 'Aviso legal',
       ariaLabel: 'Abrir pagina de Aviso Legal',
       href: 'aviso-legal',
     },
-  ]
+  ],
 };
