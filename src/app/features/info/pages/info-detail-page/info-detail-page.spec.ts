@@ -13,88 +13,115 @@ import { SvgIconComponent } from '../../../../shared/icons/svg-icon.component';
 
 // Mock components
 @Component({
-    selector: 'app-svg-icon',
-    standalone: true,
-    template: ''
+  selector: 'app-svg-icon',
+  standalone: true,
+  template: '',
 })
 class MockSvgIconComponent {
-    icon = input<string>('');
-    size = input<string>('');
-    viewBox = input<string>('');
+  icon = input<string>('');
+  size = input<string>('');
+  viewBox = input<string>('');
 }
 
 describe('InfoDetailPage', () => {
-    let component: InfoDetailPage;
-    let fixture: ComponentFixture<InfoDetailPage>;
-    let mockInfoFacade: { getInfoBySlug: (slug: string) => unknown; infoPages: unknown };
-    let mockSeoService: { updateSeo: ReturnType<typeof vi.fn> };
-    let mockViewportScroller: { scrollToPosition: ReturnType<typeof vi.fn> };
+  let component: InfoDetailPage;
+  let fixture: ComponentFixture<InfoDetailPage>;
+  let mockInfoFacade: { getInfoBySlug: (slug: string) => unknown; infoPages: unknown };
+  let mockSeoService: { updateSeo: ReturnType<typeof vi.fn> };
+  let mockViewportScroller: { scrollToPosition: ReturnType<typeof vi.fn> };
 
-    const testPage = INFO_PAGES_DATA[0];
+  const testPage = INFO_PAGES_DATA[0];
 
-    beforeEach(async () => {
-        mockInfoFacade = {
-            getInfoBySlug: (slug: string) => testPage.slug === slug ? testPage : undefined,
-            infoPages: signal(INFO_PAGES_DATA).asReadonly()
-        };
+  beforeEach(async () => {
+    mockInfoFacade = {
+      getInfoBySlug: (slug: string) => (testPage.slug === slug ? testPage : undefined),
+      infoPages: signal(INFO_PAGES_DATA).asReadonly(),
+    };
 
-        mockSeoService = {
-            updateSeo: vi.fn()
-        };
+    mockSeoService = {
+      updateSeo: vi.fn(),
+    };
 
-        mockViewportScroller = {
-            scrollToPosition: vi.fn()
-        };
+    mockViewportScroller = {
+      scrollToPosition: vi.fn(),
+    };
 
-        await TestBed.configureTestingModule({
-            imports: [InfoDetailPage],
-            providers: [
-                provideRouter([]),
-                {
-                    provide: ActivatedRoute,
-                    useValue: {
-                        paramMap: of(new Map([['slug', testPage.slug]]))
-                    }
-                },
-                { provide: InfoFacade, useValue: mockInfoFacade },
-                { provide: SeoService, useValue: mockSeoService },
-                { provide: ViewportScroller, useValue: mockViewportScroller }
-            ]
-        })
-            .overrideComponent(InfoDetailPage, {
-                remove: { imports: [SvgIconComponent] },
-                add: { imports: [MockSvgIconComponent] }
-            })
-            .compileComponents();
+    await TestBed.configureTestingModule({
+      imports: [InfoDetailPage],
+      providers: [
+        provideRouter([]),
+        {
+          provide: ActivatedRoute,
+          useValue: {
+            paramMap: of(new Map([['slug', testPage.slug]])),
+          },
+        },
+        { provide: InfoFacade, useValue: mockInfoFacade },
+        { provide: SeoService, useValue: mockSeoService },
+        { provide: ViewportScroller, useValue: mockViewportScroller },
+      ],
+    })
+      .overrideComponent(InfoDetailPage, {
+        remove: { imports: [SvgIconComponent] },
+        add: { imports: [MockSvgIconComponent] },
+      })
+      .compileComponents();
 
-        fixture = TestBed.createComponent(InfoDetailPage);
-        component = fixture.componentInstance;
-        fixture.detectChanges();
-    });
+    fixture = TestBed.createComponent(InfoDetailPage);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  });
 
-    it('should create', () => {
-        expect(component).toBeTruthy();
-    });
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
 
-    it('should render the breadcrumb with correct title', () => {
-        const breadcrumbTitle = fixture.debugElement.query(By.css('span.font-semibold')).nativeElement;
-        expect(breadcrumbTitle.textContent).toContain(testPage.title);
-    });
+  it('should render the breadcrumb with the current page', () => {
+    const current = fixture.debugElement.query(
+      By.css('[aria-label="Migas de pan"] [aria-current="page"]'),
+    );
+    expect(current.nativeElement.textContent).toContain(testPage.title);
+  });
 
-    it('should render page title and subtitle', () => {
-        const title = fixture.debugElement.query(By.css('h1')).nativeElement;
-        const subtitle = fixture.debugElement.query(By.css('header p')).nativeElement;
+  it('should paint the header with the page colors', () => {
+    const header = fixture.debugElement.query(By.css('header')).nativeElement as HTMLElement;
+    expect(header.classList).toContain(testPage.theme!.background);
+    expect(header.classList).toContain(testPage.theme!.text);
+  });
 
-        expect(title.textContent).toContain(testPage.title);
-        expect(subtitle.textContent).toContain(testPage.subtitle);
-    });
+  it('should render page title and subtitle', () => {
+    const title = fixture.debugElement.query(By.css('h1')).nativeElement;
+    const subtitle = fixture.debugElement.query(By.css('header > div > p')).nativeElement;
 
-    it('should render page content', () => {
-        const content = fixture.debugElement.query(By.css('.max-w-none')).nativeElement;
-        expect(content.innerHTML).toContain(testPage.content);
-    });
+    expect(title.textContent).toContain(testPage.title);
+    expect(subtitle.textContent).toContain(testPage.subtitle);
+  });
 
-    it('should scroll to top when page changes', () => {
-        expect(mockViewportScroller.scrollToPosition).toHaveBeenCalledWith([0, 0]);
-    });
+  it('should render page content', () => {
+    const content = fixture.debugElement.query(By.css('article')).nativeElement as HTMLElement;
+    expect(content.querySelector('h2')?.textContent).toContain('1. Tratamiento de datos');
+  });
+
+  it('should link every information page and mark the current one', () => {
+    const links = fixture.debugElement.queryAll(By.css('[aria-label="Más información"] a'));
+    expect(links.length).toBe(INFO_PAGES_DATA.length);
+    const current = links.filter((l) => l.nativeElement.getAttribute('aria-current') === 'page');
+    expect(current.length).toBe(1);
+    expect(current[0].nativeElement.textContent).toContain(testPage.title);
+  });
+
+  it('should show the "¿Tienes dudas?" card with WhatsApp', () => {
+    const card = fixture.debugElement.query(By.css('app-info-help-card'))
+      .nativeElement as HTMLElement;
+    expect(card.textContent).toContain('¿Tienes dudas?');
+    expect(card.querySelector('a')?.getAttribute('href')).toContain('https://wa.me/');
+  });
+
+  it('should update the SEO of the page', () => {
+    expect(mockSeoService.updateSeo).toHaveBeenCalledWith(testPage.seo);
+  });
+
+  it('should scroll to top when page changes', () => {
+    expect(mockViewportScroller.scrollToPosition).toHaveBeenCalledWith([0, 0]);
+  });
 });

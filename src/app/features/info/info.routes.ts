@@ -4,8 +4,6 @@ export const INFO_ROUTES: Routes = [
   {
     path: ':slug',
     loadComponent: () =>
-      import('./pages/info-detail-page/info-detail-page').then(
-        (m) => m.InfoDetailPage
-      ),
+      import('./pages/info-detail-page/info-detail-page').then((m) => m.InfoDetailPage),
   },
 ];
